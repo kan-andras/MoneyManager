@@ -8,5 +8,7 @@ import { RouterOutlet } from '@angular/router';
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('MoneyManager');
+  protected readonly title = signal('TaskManager');
+  cmpny: string = 'Bajai SZC Türr István Technikum';
+  athr: string = '13.A szoftverfejlesztő';
 }
