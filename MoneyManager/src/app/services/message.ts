@@ -1,7 +1,10 @@
+import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { Msg } from '../interfaces/message';
 
-
+@Injectable({
+    providedIn: 'root',
+})
 export class MessageService {
     private messageSubject = new BehaviorSubject<Msg | null>(null);
     message$ = this.messageSubject.asObservable();

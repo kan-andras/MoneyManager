@@ -1,0 +1,53 @@
+
+<!--ALAP ÖTLET URL: https://webdesignerwall.com/wdw-snippet/animated-login-and-registration-form-->
+<!--BootStrappel és javascripttel megoldva, kis átalakítással.-->
+
+<section class="wdw-stage">
+
+  <div class="container" style="max-width:960px">
+    <div class="wdw-card overflow-hidden auth" id="auth" data-mode="login">
+      <div class="auth-stage">
+        <div class="auth-panel wdw-aurora d-flex flex-column justify-content-center p-4 p-lg-5 text-center text-md-start">
+          <div class="auth-copy auth-copy-login">
+            <h2 class="fw-bold mb-2">Új vagy itt?</h2>
+            <p class="opacity-75 mb-4">Készíts egy új fiókot, hogy hozzá férj még több funkcióhoz!</p>
+            <button type="button" class="btn btn-outline-light rounded-pill px-4" data-auth-switch="register">Regisztráció</button>
+          </div>
+          <div class="auth-copy auth-copy-register">
+            <h2 class="fw-bold mb-2">Üdv újra!</h2>
+            <p class="opacity-75 mb-4">Már van fiókod? Jelentkezz be, hogy folytasd ott, ahol abbahagytad.</p>
+            <button type="button" class="btn btn-outline-light rounded-pill px-4" data-auth-switch="login">Bejelentkezés</button>
+          </div>
+        </div>
+
+
+        <div class="auth-formcol p-4 p-lg-5">
+          <div class="nav nav-pills rounded-pill bg-body-tertiary p-1 mb-4 auth-seg" role="group" aria-label="Choose login or register">
+            <button type="button" class="nav-link rounded-pill flex-fill active" data-auth-switch="login" aria-pressed="true">Bejelentkezés</button>
+            <button type="button" class="nav-link rounded-pill flex-fill" data-auth-switch="register" aria-pressed="false">Regisztráció</button>
+          </div>
+          <div class="auth-forms">
+            <form class="auth-form auth-form-login" id="loginF" novalidate>
+              <h3 class="wdw-heading h3 mb-1">Bejelentkezés</h3>
+              <p class="wdw-muted mb-3">Add meg adataidat, hogy hozzáférhess a fiókodhoz.</p>
+              <div class="form-floating mb-3"><input type="email" class="form-control" id="loginemail" placeholder="Email" autocomplete="email" aria-describedby="alEmailErr" required><label for="loginemail">Email cím</label><div class="invalid-feedback" id="loginemail">Add meg a valós email címed.</div></div>
+              <div class="form-floating mb-3 position-relative"><input type="password" class="form-control pe-5" id="loginpassword" placeholder="Password" autocomplete="current-password" aria-describedby="alPassErr" required><label for="loginpassword">Jelszó</label><button type="button" class="btn btn-link position-absolute top-0 end-0 mt-2 me-2 p-0 au-eye" data-pw-toggle="loginpassword" aria-controls="loginpassword" aria-pressed="false" aria-label="Show password"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button><div class="invalid-feedback" id="loginpassworderr">Add meg a jelszavad.</div></div>
+              <div class="form-floating mb-3 position-relative"><input type="password" class="form-control pe-5" id="loginconfirmpassword" placeholder="Confirm Password" autocomplete="current-password" aria-describedby="alPassErr" required><label for="loginconfirmpassword">Jelszó megerősítése</label><button type="button" class="btn btn-link position-absolute top-0 end-0 mt-2 me-2 p-0 au-eye" data-pw-toggle="loginconfirmpassword" aria-controls="loginconfirmpassword" aria-pressed="false" aria-label="Show password"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button><div class="invalid-feedback" id="loginconfirmpassworderr">Add meg még egyszer a jelszavad.</div></div>
+              <button type="submit" class="btn btn-primary rounded-pill w-100">Bejelentkezés</button>
+            </form>
+            <form class="auth-form auth-form-register" id="registerF" novalidate aria-hidden="true">
+              <h3 class="wdw-heading h3 mb-1">Regisztráció</h3>
+              <p class="wdw-muted mb-3">Pár másodpercet vesz igénybe.</p>
+              <div class="form-floating mb-3"><input type="text" class="form-control" id="arName" placeholder="Name" autocomplete="name" aria-describedby="arNameErr" required tabindex="-1"><label for="arName">Név</label><div class="invalid-feedback" id="registernameerror">Add meg a neved.</div></div>
+              <div class="form-floating mb-3"><input type="email" class="form-control" id="arEmail" placeholder="Email" autocomplete="email" aria-describedby="arEmailErr" required tabindex="-1"><label for="arEmail">Email cím</label><div class="invalid-feedback" id="registeremailerror">Írd be az email címed.</div></div>
+              <div class="form-floating mb-3 position-relative"><input type="password" class="form-control pe-5" id="arPass" placeholder="Password" autocomplete="new-password" minlength="8" aria-describedby="arPassErr" required tabindex="-1"><label for="arPass">Jelszó</label><button type="button" class="btn btn-link position-absolute top-0 end-0 mt-2 me-2 p-0 au-eye" data-pw-toggle="arPass" aria-controls="arPass" aria-pressed="false" aria-label="Show password"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button><div class="invalid-feedback" id="registerpassworderror">Nem megfelelő jelszó.</div></div>
+              <button type="submit" class="btn btn-primary rounded-pill w-100" tabindex="-1">Regisztrálok!</button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</section>
