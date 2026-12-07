@@ -1,7 +1,14 @@
 <nav class="navbar navbar-expand-lg navbar-light bg-light">
   <div class="container-fluid">
-    <a class="navbar-brand" routerLink="#" routerLinkActive="active">Navbar
-    </a>
+      @if (!isLoggedIn) {
+        <button class="navbar-brand border-0 bg-transparent p-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" aria-controls="offcanvasExample" aria-label="Pénztárca megnyitása">
+        <i class="bi bi-piggy-bank-fill"></i>
+        </button>
+      } @else {
+        <i class="bi bi-piggy-bank"></i>
+      }
+    
+
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -23,3 +30,69 @@
     </div>
   </div>
 </nav>
+
+<!--SideBar-->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasExampleLabel"><i class="bi bi-wallet"></i> Money Manager</h5>
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+      <ul class="nav nav-pills flex-column mb-auto">
+      <li class="nav-item">
+        <a href="#" class="nav-link" aria-current="page">
+          <svg class="bi me-1" width="16" height="16"><use xlink:href="#home"></use></svg>
+          Profile
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link">
+          <svg class="bi me-1" width="16" height="16"><use xlink:href="#speedometer2"></use></svg>
+          Dashboard
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link">
+          <svg class="bi me-1" width="16" height="16"><use xlink:href="#table"></use></svg>
+          Pénztárca
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link">
+          <svg class="bi me-1" width="16" height="16"><use xlink:href="#grid"></use></svg>
+          Tranzakciók
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link">
+          <svg class="bi me-1" width="16" height="16"><use xlink:href="#people-circle"></use></svg>
+          Rendszeres tranzakciók
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link">
+          <svg class="bi me-1" width="16" height="16"><use xlink:href="#people-circle"></use></svg>
+          Kategóriák
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link">
+          <svg class="bi me-1" width="16" height="16"><use xlink:href="#people-circle"></use></svg>
+          Átvezetések
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link">
+          <svg class="bi me-1" width="16" height="16"><use xlink:href="#people-circle"></use></svg>
+          Naptár
+        </a>
+      </li>
+      <li>
+        <a href="#" class="nav-link text-white">
+          <svg class="bi me-1" width="16" height="16"><use xlink:href="#people-circle"></use></svg>
+          Statisztikák
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>

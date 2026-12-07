@@ -12,7 +12,7 @@ import { Header } from '../components/header/header';
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('TaskManager');
+  protected readonly title = signal('Money Manager');
   cmpny: string = 'Bajai SZC Türr István Technikum';
   athr: string = '13.A szoftverfejlesztő';
 }
