@@ -1,3 +1,78 @@
 .nav-link{
-    color: black;
+    color: var(--bs-emphasis-color);
+}
+
+.nav-link:hover{
+    color: var(--bs-danger);
+    background-color: var(--bs-gray-100);
+    border-radius: 0.5rem;
+}
+
+#piggy1,
+#piggy2 {
+    font-size: 1.25rem;
+}
+
+.nav-item.dropdown{
+    margin: 0;
+}
+
+#bejeluser {
+    font-size: 0.8rem;
+    color: white;
+    display: inline-block;
+    max-width: min(36vw, 14rem);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dropdown-toggle {
+    white-space: nowrap;
+}
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    text-decoration: none;
+}
+
+.theme-icon-stack {
+    position: relative;
+    display: inline-block;
+    width: 1.4rem;
+    height: 1.4rem;
+}
+.theme-icon {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 1.15rem;
+    transition: opacity .25s ease, transform .35s ease;
+}
+.theme-icon-sun {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+}
+//Váltakozás a hold meg nap
+.theme-icon-moon {
+    opacity: 0;
+    transform: rotate(-90deg) scale(.5);
+}
+.theme-icon-sun:not(.is-active) {
+    opacity: 0;
+    transform: rotate(90deg) scale(.5);
+}
+.theme-icon-moon.is-active {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+    .theme-icon {
+        transition: none;
+    }
 }

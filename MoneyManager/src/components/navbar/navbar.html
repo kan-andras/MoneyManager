@@ -1,98 +1,97 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
+<nav class="navbar navbar-expand bg-body-tertiary">
   <div class="container-fluid">
-      @if (!isLoggedIn) {
+      @if (isLoggedIn) {
         <button class="navbar-brand border-0 bg-transparent p-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" aria-controls="offcanvasExample" aria-label="Pénztárca megnyitása">
-        <i class="bi bi-piggy-bank-fill"></i>
+          <i class="bi bi-piggy-bank-fill" aria-hidden="true" id="piggy1"></i>
         </button>
       } @else {
-        <i class="bi bi-piggy-bank"></i>
+        <i class="bi bi-piggy-bank" aria-hidden="true" id="piggy2"></i>
       }
-    
 
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav ms-auto">
-        @if (isLoggedIn) {
-          <li class="nav-item">
-            <a class="nav-link" routerLink="/profile" routerLinkActive="active">Profil</a>
+    <div class="navbar-collapse">
+      <ul class="navbar-nav ms-auto flex-row flex-nowrap align-items-center gap-2">
+        <li class="nav-item">
+            <button type="button" class="btn btn-link nav-link text-primary theme-toggle" (click)="toggleTheme()" [attr.aria-label]="isDarkMode ? 'Váltás világos témára' : 'Váltás sötét témára'" [attr.aria-pressed]="isDarkMode">
+              <span class="theme-icon-stack" aria-hidden="true">
+                <i class="bi bi-sun-fill theme-icon theme-icon-sun" [class.is-active]="!isDarkMode"></i>
+                <i class="bi bi-moon-stars-fill theme-icon theme-icon-moon" [class.is-active]="isDarkMode"></i>
+              </span>
+            </button>
           </li>
-          <li class="nav-item">
-            <a class="nav-link" routerLink="/logout" routerLinkActive="active">Kijelentkezés</a>
-          </li>
-        } @else {
-          <li class="nav-item">
-            <a class="nav-link" routerLink="/registrationlogin" routerLinkActive="active">Belépés / regisztráció</a>
-          </li>
-        }
+          @if (isLoggedIn) {
+            <li class="nav-item dropdown">
+              <button class="btn btn-secondary btn-sm dropdown-toggle d-inline-flex align-items-center gap-1" type="button" id="dropdownMenuButtonLight" data-bs-toggle="dropdown" aria-expanded="false">
+                <span id="bejeluser">{{ username }}</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButtonLight">
+                <li><a class="dropdown-item active" routerLink="/logout">Kijelentkezés</a></li>
+              </ul>
+            </li>
+          } @else {
+            <li class="nav-item">
+              <a class="nav-link" routerLink="/registrationlogin" routerLinkActive="active">Belépés / regisztráció</a>
+            </li>
+          }
       </ul>
     </div>
   </div>
 </nav>
 
-<!--SideBar-->
-<div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
-  <div class="offcanvas-header">
-    <h5 class="offcanvas-title" id="offcanvasExampleLabel"><i class="bi bi-wallet"></i> Money Manager</h5>
-    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-  </div>
-  <div class="offcanvas-body">
+@if (isLoggedIn) {
+  <!--SideBar-->
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="offcanvasExampleLabel"><i class="bi bi-wallet"></i> Money Manager</h5>
+      <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
       <ul class="nav nav-pills flex-column mb-auto">
-      <li class="nav-item">
-        <a href="#" class="nav-link" aria-current="page">
-          <svg class="bi me-1" width="16" height="16"><use xlink:href="#home"></use></svg>
-          Profile
-        </a>
-      </li>
-      <li>
-        <a href="#" class="nav-link">
-          <svg class="bi me-1" width="16" height="16"><use xlink:href="#speedometer2"></use></svg>
-          Dashboard
-        </a>
-      </li>
-      <li>
-        <a href="#" class="nav-link">
-          <svg class="bi me-1" width="16" height="16"><use xlink:href="#table"></use></svg>
-          Pénztárca
-        </a>
-      </li>
-      <li>
-        <a href="#" class="nav-link">
-          <svg class="bi me-1" width="16" height="16"><use xlink:href="#grid"></use></svg>
-          Tranzakciók
-        </a>
-      </li>
-      <li>
-        <a href="#" class="nav-link">
-          <svg class="bi me-1" width="16" height="16"><use xlink:href="#people-circle"></use></svg>
-          Rendszeres tranzakciók
-        </a>
-      </li>
-      <li>
-        <a href="#" class="nav-link">
-          <svg class="bi me-1" width="16" height="16"><use xlink:href="#people-circle"></use></svg>
-          Kategóriák
-        </a>
-      </li>
-      <li>
-        <a href="#" class="nav-link">
-          <svg class="bi me-1" width="16" height="16"><use xlink:href="#people-circle"></use></svg>
-          Átvezetések
-        </a>
-      </li>
-      <li>
-        <a href="#" class="nav-link">
-          <svg class="bi me-1" width="16" height="16"><use xlink:href="#people-circle"></use></svg>
-          Naptár
-        </a>
-      </li>
-      <li>
-        <a href="#" class="nav-link text-white">
-          <svg class="bi me-1" width="16" height="16"><use xlink:href="#people-circle"></use></svg>
-          Statisztikák
-        </a>
-      </li>
-    </ul>
+        <li class="nav-item">
+          <a href="#" class="nav-link" aria-current="page">
+            Profile
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-link">
+            Dashboard
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-link">
+            Pénztárca
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-link">
+            Tranzakciók
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-link">
+            Rendszeres tranzakciók
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-link">
+            Kategóriák
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-link">
+            Átvezetések
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-link">
+            Naptár
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-link">
+            Statisztikák
+          </a>
+        </li>
+      </ul>
+    </div>
   </div>
-</div>
+}

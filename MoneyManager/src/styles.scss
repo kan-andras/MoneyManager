@@ -1,1 +1,20 @@
 /* You can add global styles to this file, and also import other style files */
+body, .navbar, .wdw-stage, .wdw-card, .auth-formcol, .dropdown-menu, .offcanvas, .form-control, .form-select,
+footer, .alert {
+  transition: background-color .3s ease, color .3s ease, border-color .3s ease;
+}
+
+html[data-bs-theme="dark"] .wdw-stage {
+  background-color: #0f1117;
+}
+
+html[data-bs-theme="dark"] footer {
+  background-color: #161922;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body, .navbar, .wdw-stage, .wdw-card, .auth-formcol, .dropdown-menu, .offcanvas, .form-control, .form-select,
+  footer, .alert {
+    transition: none;
+  }
+}

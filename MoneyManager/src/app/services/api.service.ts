@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
-import { User } from '../interfaces/user';
 
 @Injectable({
   providedIn: 'root',
@@ -22,12 +21,12 @@ export class ApiService {
     }
 
     //Login and Register
-    login(table: string, data: object){
-      return this.http.post<{ token: string }>(`${this.server}/${table}/login`, data);
+    login(data: { email: string; password: string }){
+      return this.http.post<{ token: string }>(`${this.server}/auth/login`, data);
     }
 
-    register(table: string, data: object){
-      return this.http.post(`${this.server}/${table}/register`, data);
+    register(data: { name: string; email: string; password: string; confirm_password: string }){
+      return this.http.post<unknown>(`${this.server}/auth/register`, data);
     }
 
 }

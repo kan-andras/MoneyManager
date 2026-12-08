@@ -1,22 +1,14 @@
 @if (message; as Msg) {
-<div class="alert alert-{{message.type === 'error' ? 'danger' : message.type}} alert-dismissible fade show" role="alert">
-  @if(message.icon) {
-    <div class="row">
-      <div class="col-2">
-          <i class="bi {{message.icon}}"></i>
-        </div>
-        <div class="col-10">
+  <div class="alert alert-{{message.type === 'error' ? 'danger' : message.type}} alert-dismissible fade show" role="alert">
+    <div class="message-content">
+      @if (message.icon) {
+        <i class="bi {{message.icon}} message-icon" aria-hidden="true"></i>
+      }
+      <div>
         <strong>{{message.title}}</strong>
-        <br>
-        {{message.message}}
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
+        <div>{{message.message}}</div>
+      </div>
     </div>
-  }
-  @else {
-    <strong>{{message.title}}</strong>
-    {{message.message}}
-  }
-  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    <button type="button" class="btn-close" aria-label="Bezárás" (click)="dismiss()"></button>
   </div>
 }

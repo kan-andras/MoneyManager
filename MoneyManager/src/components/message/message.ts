@@ -21,11 +21,16 @@ export class MessageComponent implements OnInit, OnDestroy {
   message: Msg | null = null;
 
   ngOnInit() {
-      this.messageService.message$.subscribe((msg) => {
+      this.sub = this.messageService.message$.subscribe((msg) => {
       this.message = msg;
       this.cdr.markForCheck();
       });
   }
+
+  dismiss() {
+    this.messageService.clear();
+  }
+
   ngOnDestroy() {
     this.sub?.unsubscribe();
   }

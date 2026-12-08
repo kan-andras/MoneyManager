@@ -11,11 +11,9 @@ export class MessageService {
 
     show(type: Msg['type'], title: string, message: string, icon?: string) {
         this.messageSubject.next({ type, title, message, icon });
-        setTimeout(() => {
-            this.hide();
-        }, 3000);
     }
-    private hide(){
+
+    clear() {
         this.messageSubject.next(null);
     }
 } 

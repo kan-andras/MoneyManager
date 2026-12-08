@@ -13,6 +13,7 @@
             <p class="opacity-75 mb-4">Készíts egy új fiókot, hogy hozzá férj még több funkcióhoz!</p>
             <button type="button" class="btn btn-outline-light rounded-pill px-4" data-auth-switch="register">Regisztráció</button>
           </div>
+
           <div class="auth-copy auth-copy-register">
             <h2 class="fw-bold mb-2">Üdv újra!</h2>
             <p class="opacity-75 mb-4">Már van fiókod? Jelentkezz be, hogy folytasd ott, ahol abbahagytad.</p>
@@ -27,20 +28,91 @@
             <button type="button" class="nav-link rounded-pill flex-fill" data-auth-switch="register" aria-pressed="false">Regisztráció</button>
           </div>
           <div class="auth-forms">
-            <form class="auth-form auth-form-login" id="loginF" novalidate>
+
+            <form class="auth-form auth-form-login" id="loginF" novalidate (ngSubmit)="login()">
               <h3 class="wdw-heading h3 mb-1">Bejelentkezés</h3>
               <p class="wdw-muted mb-3">Add meg adataidat, hogy hozzáférhess a fiókodhoz.</p>
-              <div class="form-floating mb-3"><input type="email" class="form-control" id="loginemail" placeholder="Email" autocomplete="email" aria-describedby="alEmailErr" required><label for="loginemail">Email cím</label><div class="invalid-feedback" id="loginemail">Add meg a valós email címed.</div></div>
-              <div class="form-floating mb-3 position-relative"><input type="password" class="form-control pe-5" id="loginpassword" placeholder="Password" autocomplete="current-password" aria-describedby="alPassErr" required><label for="loginpassword">Jelszó</label><button type="button" class="btn btn-link position-absolute top-0 end-0 mt-2 me-2 p-0 au-eye" data-pw-toggle="loginpassword" aria-controls="loginpassword" aria-pressed="false" aria-label="Show password"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button><div class="invalid-feedback" id="loginpassworderr">Add meg a jelszavad.</div></div>
-              <div class="form-floating mb-3 position-relative"><input type="password" class="form-control pe-5" id="loginconfirmpassword" placeholder="Confirm Password" autocomplete="current-password" aria-describedby="alPassErr" required><label for="loginconfirmpassword">Jelszó megerősítése</label><button type="button" class="btn btn-link position-absolute top-0 end-0 mt-2 me-2 p-0 au-eye" data-pw-toggle="loginconfirmpassword" aria-controls="loginconfirmpassword" aria-pressed="false" aria-label="Show password"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button><div class="invalid-feedback" id="loginconfirmpassworderr">Add meg még egyszer a jelszavad.</div></div>
-              <button type="submit" class="btn btn-primary rounded-pill w-100">Bejelentkezés</button>
+              <div class="mb-3">
+                <div class="form-floating">
+                  <input type="email" class="form-control" id="loginemail" name="email" [(ngModel)]="existuser.email" #loginEmail="ngModel" [class.is-invalid]="loginEmail.invalid && (loginEmail.touched || loginSubmitted)" placeholder="Email" autocomplete="email" aria-describedby="loginemailerr" required>
+                  <label for="loginemail">Email cím</label>
+                </div>
+                <!--Ha van error a loginnál akkor a diven kívüli piros szöveg jelenik meg.-->
+                <div class="invalid-feedback" id="loginemailerr" [class.d-block]="loginEmail.invalid && (loginEmail.touched || loginSubmitted)">
+                  {{ loginEmail.hasError('required') ? 'Add meg az email címed.' : 'Adj meg egy érvényes email címet.' }}
+                </div>
+              </div>
+              <div class="mb-3">
+                <div class="form-floating position-relative">
+                  <input type="password" class="form-control pe-5" id="loginpassword" name="password" [(ngModel)]="existuser.password" #loginPassword="ngModel" [class.is-invalid]="loginPassword.invalid && (loginPassword.touched || loginSubmitted)" placeholder="Password" autocomplete="current-password" aria-describedby="loginpassworderr" required>
+                  <label for="loginpassword">Jelszó</label>
+                  <button type="button" class="btn btn-link position-absolute top-0 end-0 mt-2 me-2 p-0 au-eye" data-pw-toggle="loginpassword" aria-controls="loginpassword" aria-pressed="false" aria-label="Jelszó megjelenítése">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <!--Ha nem helyes a jelszó, akkor error jelenik meg.-->
+                <div class="invalid-feedback" id="loginpassworderr" [class.d-block]="loginPassword.invalid && (loginPassword.touched || loginSubmitted)">Add meg a jelszavad.</div>
+              </div>
+              <button type="submit" class="btn btn-primary rounded-pill w-100" [disabled]="isLoggingIn">
+                @if (isLoggingIn) {
+                  <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+                  Belépés folyamatban...
+                } @else {
+                  Bejelentkezés
+                }
+              </button>
             </form>
-            <form class="auth-form auth-form-register" id="registerF" novalidate aria-hidden="true">
+            <form class="auth-form auth-form-register" id="registerF" novalidate aria-hidden="true" (ngSubmit)="register()">
               <h3 class="wdw-heading h3 mb-1">Regisztráció</h3>
               <p class="wdw-muted mb-3">Pár másodpercet vesz igénybe.</p>
-              <div class="form-floating mb-3"><input type="text" class="form-control" id="arName" placeholder="Name" autocomplete="name" aria-describedby="arNameErr" required tabindex="-1"><label for="arName">Név</label><div class="invalid-feedback" id="registernameerror">Add meg a neved.</div></div>
-              <div class="form-floating mb-3"><input type="email" class="form-control" id="arEmail" placeholder="Email" autocomplete="email" aria-describedby="arEmailErr" required tabindex="-1"><label for="arEmail">Email cím</label><div class="invalid-feedback" id="registeremailerror">Írd be az email címed.</div></div>
-              <div class="form-floating mb-3 position-relative"><input type="password" class="form-control pe-5" id="arPass" placeholder="Password" autocomplete="new-password" minlength="8" aria-describedby="arPassErr" required tabindex="-1"><label for="arPass">Jelszó</label><button type="button" class="btn btn-link position-absolute top-0 end-0 mt-2 me-2 p-0 au-eye" data-pw-toggle="arPass" aria-controls="arPass" aria-pressed="false" aria-label="Show password"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button><div class="invalid-feedback" id="registerpassworderror">Nem megfelelő jelszó.</div></div>
+              <div class="mb-3">
+                <div class="form-floating">
+                  <!--Ha nem megfelelő a név akkor errort dob.-->
+                  <input type="text" class="form-control" id="arName" name="name" [(ngModel)]="user.name" #registerName="ngModel" [class.is-invalid]="registerName.invalid && (registerName.touched || registerSubmitted)" placeholder="Name" autocomplete="name" aria-describedby="registernameerror" required tabindex="-1">
+                  <label for="arName">Név</label>
+                </div>
+                <!--Ha nem megfelelő a név akkor errort dob.-->
+                <div class="invalid-feedback" id="registernameerror" [class.d-block]="registerName.invalid && (registerName.touched || registerSubmitted)">Add meg a neved.</div>
+              </div>
+              <div class="mb-3">
+                <div class="form-floating">
+                  <input type="email" class="form-control" id="arEmail" name="email" [(ngModel)]="user.email" #registerEmail="ngModel" [class.is-invalid]="registerEmail.invalid && (registerEmail.touched || registerSubmitted)" placeholder="Email" autocomplete="email" aria-describedby="registeremailerror" required tabindex="-1">
+                  <label for="arEmail">Email cím</label>
+                </div>
+                <!--Ha nem megfelelő az email akkor errort dob.-->
+                <div class="invalid-feedback" id="registeremailerror" [class.d-block]="registerEmail.invalid && (registerEmail.touched || registerSubmitted)">
+                  {{ registerEmail.hasError('required') ? 'Írd be az email címed.' : 'Adj meg egy érvényes email címet.' }}
+                </div>
+              </div>
+              <div class="mb-3">
+                <div class="form-floating position-relative">
+                  <!--Ha nem megfelelő a jelszó akkor errort dob.-->
+                  <input type="password" class="form-control pe-5" id="arPass" name="password" [(ngModel)]="user.password" #registerPassword="ngModel" [class.is-invalid]="registerPassword.invalid && (registerPassword.touched || registerSubmitted)" placeholder="Password" autocomplete="new-password" minlength="8" aria-describedby="registerpassworderror" required tabindex="-1">
+                  <label for="arPass">Jelszó</label>
+                  <button type="button" class="btn btn-link position-absolute top-0 end-0 mt-2 me-2 p-0 au-eye" data-pw-toggle="arPass" aria-controls="arPass" aria-pressed="false" aria-label="Jelszó megjelenítése">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <!--Ha nem megfelelő a jelszó akkor errort dob.-->
+                <div class="invalid-feedback" id="registerpassworderror" [class.d-block]="registerPassword.invalid && (registerPassword.touched || registerSubmitted)">
+                  {{ registerPassword.hasError('required') ? 'Add meg a jelszavad.' : 'A jelszónak legalább 8 karakter hosszúnak kell lennie.' }}
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <div class="form-floating position-relative">
+                  <!--Ha nem megfelelő a jelszó megerősítés akkor errort dob.-->
+                  <input type="password" class="form-control pe-5" id="arConfirm" name="confirm" [(ngModel)]="user.confirm" #registerConfirm="ngModel" [class.is-invalid]="(registerConfirm.invalid && (registerConfirm.touched || registerSubmitted)) || (registerSubmitted && user.password !== user.confirm)" placeholder="Confirm password" autocomplete="new-password" aria-describedby="arConfirmErr" required tabindex="-1">
+                  <label for="arConfirm">Jelszó megerősítése</label>
+                  <button type="button" class="btn btn-link position-absolute top-0 end-0 mt-2 me-2 p-0 au-eye" data-pw-toggle="arConfirm" aria-controls="arConfirm" aria-pressed="false" aria-label="Jelszó megjelenítése">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <!--Ha nem megfelelő a jelszó megerősítés akkor errort dob.-->
+                <div class="invalid-feedback" id="arConfirmErr" [class.d-block]="(registerConfirm.invalid && (registerConfirm.touched || registerSubmitted)) || (registerSubmitted && user.password !== user.confirm)">
+                  {{ registerConfirm.hasError('required') ? 'Írd be újra a jelszavadat.' : 'A két jelszó nem egyezik.' }}
+                </div>
+              </div>
               <button type="submit" class="btn btn-primary rounded-pill w-100" tabindex="-1">Regisztrálok!</button>
             </form>
           </div>

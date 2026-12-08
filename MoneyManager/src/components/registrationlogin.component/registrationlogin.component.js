@@ -57,15 +57,6 @@ window.initializeRegistrationLogin = function (root) {
     });
   });
 
-  Object.keys(forms).forEach(function (key) {
-    addListener(forms[key], 'submit', function (event) {
-      event.preventDefault();
-      forms[key].querySelectorAll('input[required]').forEach(function (input) {
-        input.classList.toggle('is-invalid', !input.checkValidity());
-      });
-    });
-  });
-
   setMode(root.dataset.mode === 'register' ? 'register' : 'login', false);
 
   return function () {
