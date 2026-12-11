@@ -1,0 +1,254 @@
+:host {
+  display: block;
+}
+// A profil oldal elrendezése
+.profile-layout {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.9fr) minmax(0, 2.2fr);
+  gap: 1.25rem;
+  margin: 1.5rem 0 2rem;
+  color: var(--bs-body-color);
+}
+.profile-summary,
+.settings-card {
+  overflow: hidden;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 1rem;
+  background: var(--bs-body-bg);
+  box-shadow: 0 0.25rem 1rem rgba(35, 57, 91, 0.08);
+}
+
+.profile-summary {
+  align-self: start;
+  padding: 1rem;
+}
+
+.profile-name {
+  margin: 0 0 1rem;
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.summary-details {
+  border-top: 1px solid var(--bs-border-color);
+}
+
+.summary-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.9rem 0.25rem;
+  border-bottom: 1px solid var(--bs-border-color);
+}
+
+.summary-item:last-child {
+  border-bottom: 0;
+}
+
+.summary-item > i {
+  width: 1.5rem;
+  margin-top: 0.1rem;
+  color: #1677f8;
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+.summary-item > div {
+  display: grid;
+  min-width: 0;
+  gap: 0.15rem;
+}
+
+.summary-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.summary-value {
+  overflow-wrap: anywhere;
+  color: var(--bs-secondary-color);
+  font-size: 0.9rem;
+}
+
+.account-status {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: #e5f8eb;
+  color: #16803c;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.profile-settings {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+}
+
+.settings-card {
+  padding: 1.25rem 1.5rem;
+}
+
+.settings-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--bs-border-color);
+}
+
+.settings-heading > i {
+  color: #1677f8;
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.settings-heading h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.settings-heading p {
+  margin: 0.2rem 0 0;
+  color: var(--bs-secondary-color);
+  font-size: 0.9rem;
+}
+
+.settings-fields {
+  display: grid;
+  grid-template-columns: minmax(135px, 0.55fr) minmax(0, 1.7fr);
+  align-items: center;
+  gap: 0.7rem 1rem;
+  padding: 1rem 0;
+}
+
+.field-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.field-label span {
+  color: #dc3545;
+}
+
+.input-wrap {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 0.8rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.55rem;
+  background: var(--bs-body-bg);
+  color: var(--bs-secondary-color);
+}
+
+.input-wrap > i {
+  flex: 0 0 auto;
+  font-size: 1rem;
+}
+
+.input-wrap input {
+  width: 100%;
+  min-width: 0;
+  height: 2.65rem;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--bs-body-color);
+  font: inherit;
+}
+
+.input-wrap input::placeholder {
+  color: var(--bs-secondary-color);
+  opacity: 1;
+}
+
+.input-wrap input:disabled {
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.password-toggle {
+  display: inline-flex;
+  min-width: 2rem;
+  min-height: 2rem;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  padding: 0;
+  color: var(--bs-secondary-color);
+}
+
+.password-toggle:hover,
+.password-toggle:focus-visible {
+  color: var(--bs-primary);
+}
+
+.settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--bs-border-color);
+  background: var(--bs-body-bg);
+}
+
+.settings-actions .btn {
+  display: inline-flex;
+  min-width: 7.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.settings-actions .btn-primary:disabled {
+  border-color: #1677f8;
+  background-color: #1677f8;
+  color: #fff;
+  opacity: 0.65;
+}
+
+@media (max-width: 767.98px) {
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-summary {
+    max-width: none;
+  }
+
+  .settings-card {
+    padding: 1rem;
+  }
+
+  .settings-fields {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .field-label:not(:first-child) {
+    margin-top: 0.55rem;
+  }
+}
+
+.fade-up {
+        --rise: 16px;
+        animation: fadeUp 0.6s ease-out forwards;
+        animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(var(--rise)); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .fade-up { animation: none; }
+    }

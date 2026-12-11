@@ -1,1 +1,121 @@
-<p>profile.component works!</p>
+<!--Card for the welcome message-->
+<div class="card text-center w-100 mb-4 fade-up">
+  <div class="card-body p-4">
+    <h3 class="card-title">Üdvözlünk, {{ userName || 'Felhasználó' }}!</h3>
+    <p class="card-text lead">Itt módosíthatod a fiókodhoz tartozó személyes adatokat és jelszót.</p>
+  </div>
+</div>
+
+<div class="profile-layout fade-up">
+  <aside class="profile-summary card">
+    <h1 class="profile-name">{{ userName || 'Felhasználó' }}</h1>
+
+    <div class="summary-details">
+      <div class="summary-item">
+        <i class="bi bi-envelope" aria-hidden="true"></i>
+        <div>
+          <span class="summary-label">E-mail-cím</span>
+          <span class="summary-value">{{ userEmail || 'Nincs megadva' }}</span>
+        </div>
+      </div>
+
+      <div class="summary-item">
+        <i class="bi bi-calendar3" aria-hidden="true"></i>
+        <div>
+          <span class="summary-label">Regisztráció dátuma</span>
+          <span class="summary-value">{{ userRegisteredAt || 'Nincs megadva' }}</span>
+        </div>
+      </div>
+
+      <div class="summary-item">
+        <i class="bi bi-shield-check" aria-hidden="true"></i>
+        <div>
+          <span class="summary-label">Fiók állapota</span>
+          <span class="account-status">
+            <i class="bi bi-check-circle" aria-hidden="true"></i>
+            Aktív
+          </span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="profile-settings fade-up">
+    <section class="settings-card card" aria-labelledby="personal-title">
+      <header class="settings-heading">
+        <i class="bi bi-pencil-square" aria-hidden="true"></i>
+        <div>
+          <h2 id="personal-title">Személyes adatok</h2>
+          <p>Itt módosíthatod a nevedet és az e-mail-címedet.</p>
+        </div>
+      </header>
+
+      <div class="settings-fields">
+        <label class="field-label" for="profile-name">Név <span>*</span></label>
+        <div class="input-wrap">
+          <i class="bi bi-person" aria-hidden="true"></i>
+          <input id="profile-name" type="text" name="profileName" [(ngModel)]="profileForm.name" autocomplete="name">
+        </div>
+
+        <label class="field-label" for="profile-email">E-mail-cím <span>*</span></label>
+        <div class="input-wrap">
+          <i class="bi bi-envelope" aria-hidden="true"></i>
+          <input id="profile-email" type="email" name="profileEmail" [(ngModel)]="profileForm.email" autocomplete="email">
+        </div>
+      </div>
+
+      <footer class="settings-actions">
+        <button class="btn btn-primary" type="button" (click)="saveProfile()">
+          <i class="bi bi-floppy" aria-hidden="true"></i>
+          Mentés
+        </button>
+      </footer>
+    </section>
+
+    <section class="settings-card card" aria-labelledby="security-title">
+      <header class="settings-heading">
+        <i class="bi bi-lock" aria-hidden="true"></i>
+        <div>
+          <h2 id="security-title">Biztonság / Jelszó</h2>
+          <p>Itt módosíthatod a fiókodhoz tartozó jelszót.</p>
+        </div>
+      </header>
+
+      <div class="settings-fields password-fields">
+        <label class="field-label" for="current-password">Aktuális jelszó <span>*</span></label>
+        <div class="input-wrap">
+          <i class="bi bi-lock" aria-hidden="true"></i>
+          <input id="current-password" name="currentPassword" [(ngModel)]="passwordForm.current" [type]="passwordVisibility.current ? 'text' : 'password'" placeholder="Aktuális jelszó" autocomplete="current-password" [disabled]="isChangingPassword">
+          <button type="button" class="btn btn-link password-toggle" (click)="togglePasswordVisibility('current')" [attr.aria-label]="passwordVisibility.current ? 'Jelszó elrejtése' : 'Jelszó megjelenítése'" [attr.aria-pressed]="passwordVisibility.current" [disabled]="isChangingPassword">
+            <i class="bi" [class.bi-eye]="passwordVisibility.current" [class.bi-eye-slash]="!passwordVisibility.current" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <label class="field-label" for="new-password">Új jelszó <span>*</span></label>
+        <div class="input-wrap">
+          <i class="bi bi-lock" aria-hidden="true"></i>
+          <input id="new-password" name="newPassword" [(ngModel)]="passwordForm.new" [type]="passwordVisibility.new ? 'text' : 'password'" placeholder="Új jelszó (minimum 8 karakter)" autocomplete="new-password" [disabled]="isChangingPassword">
+          <button type="button" class="btn btn-link password-toggle" (click)="togglePasswordVisibility('new')" [attr.aria-label]="passwordVisibility.new ? 'Jelszó elrejtése' : 'Jelszó megjelenítése'" [attr.aria-pressed]="passwordVisibility.new" [disabled]="isChangingPassword">
+            <i class="bi" [class.bi-eye]="passwordVisibility.new" [class.bi-eye-slash]="!passwordVisibility.new" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <label class="field-label" for="confirm-password">Új jelszó megerősítése <span>*</span></label>
+        <div class="input-wrap">
+          <i class="bi bi-lock" aria-hidden="true"></i>
+          <input id="confirm-password" name="confirmPassword" [(ngModel)]="passwordForm.confirm" [type]="passwordVisibility.confirm ? 'text' : 'password'" placeholder="Új jelszó megerősítése" autocomplete="new-password" [disabled]="isChangingPassword">
+          <button type="button" class="btn btn-link password-toggle" (click)="togglePasswordVisibility('confirm')" [attr.aria-label]="passwordVisibility.confirm ? 'Jelszó elrejtése' : 'Jelszó megjelenítése'" [attr.aria-pressed]="passwordVisibility.confirm" [disabled]="isChangingPassword">
+            <i class="bi" [class.bi-eye]="passwordVisibility.confirm" [class.bi-eye-slash]="!passwordVisibility.confirm" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <footer class="settings-actions">
+        <button class="btn btn-primary" type="button" (click)="changePassword()">
+          <i class="bi bi-floppy" aria-hidden="true"></i>
+          Jelszó módosítása
+        </button>
+      </footer>
+    </section>
+  </div>
+</div>

@@ -29,4 +29,37 @@ export class ApiService {
       return this.http.post<unknown>(`${this.server}/auth/register`, data);
     }
 
+
+    changeProfile(id: number, data: { name: string; email: string }) {
+      return this.http.patch<{ message: string; token: string }>(
+        `${this.server}/auth/user/change-profile/${id}`,
+        data,
+        this.tokenHeader()
+      );
+    }
+
+    changePassword(id: number, data: { old_password: string; new_password: string; confirm_new_password: string }) {
+      return this.http.patch<{ message: string }>(
+        `${this.server}/auth/user/change-password/${id}`,
+        data,
+        this.tokenHeader()
+      );
+    }
+
+    getDashboard() {
+      return this.http.get<{
+        wallets: { ID: number; wallet_name: string; currency: string; opening_balance: number | string }[];
+        monthly: { month: string; type: 'income' | 'expense'; total: number | string }[];
+        recentTransactions: {
+          ID: number;
+          transaction_date: string;
+          type: 'income' | 'expense';
+          amount: number | string;
+          note: string | null;
+          category_name: string;
+          wallet_name: string;
+        }[];
+      }>(`${this.server}/statistics/dashboard`, this.tokenHeader());
+    }
+
 }

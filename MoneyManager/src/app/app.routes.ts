@@ -5,6 +5,7 @@ import { ProfileComponent } from '../components/profile.component/profile.compon
 import { LogoutComponent } from '../components/logout.component/logout.component';
 import { NotfoundComponent } from '../components/notfound.component/notfound.component';
 import { RegistrationloginComponent } from '../components/registrationlogin.component/registrationlogin.component';
+import { DashboardComponent } from '../components/dashboard.component/dashboard.component';
 
 
 //Redirecteli a usert, ha megpróbál megnyitni egy olyan oldalt, amihez nem rendelkezik jogosultsággal.
@@ -17,6 +18,7 @@ const redirectLoggedInUser: CanActivateFn = () => {
 export const routes: Routes = [
     {path: 'registrationlogin', component: RegistrationloginComponent, canActivate: [redirectLoggedInUser]},
     {path: 'profile', component: ProfileComponent},
+    {path: 'dashboard', component: DashboardComponent},
     {path: 'logout', component: LogoutComponent},
     {path: '', redirectTo: '/registrationlogin', pathMatch: 'full'},
     {path: '**', component: NotfoundComponent}

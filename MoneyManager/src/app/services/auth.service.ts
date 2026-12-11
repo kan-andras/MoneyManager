@@ -43,6 +43,7 @@ export class AuthService {
         if (localStorage.getItem(this.tokenName)) {
             localStorage.setItem(this.tokenName, token);
         }
+        this.isLoggedIn.next(true);
     }
 
     storeUser(token: string){
