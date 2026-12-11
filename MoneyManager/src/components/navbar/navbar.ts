@@ -1,7 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../../app/services/auth.service';
-import { RouterLink, RouterLinkActive, RouterModule } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterModule } from '@angular/router';
 import { User } from '../../app/interfaces/user';
+import { ChangeDetectorRef, DestroyRef, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { filter } from 'rxjs';
 
 @Component({
   imports: [RouterLink, RouterLinkActive, RouterModule],
@@ -11,18 +14,33 @@ import { User } from '../../app/interfaces/user';
 })
 export class Navbar implements OnInit {
 
+  private cdr = inject(ChangeDetectorRef);
+  private destroyRef = inject(DestroyRef);
+
   constructor(
-    private auth: AuthService
+    private auth: AuthService,
+    private router: Router
   ) {}
 
   loggedUser: string = '';
   isLoggedIn: boolean = false;
   username: string = '';
   isDarkMode = false;
+  private currentRoute = '';
 
   private readonly themeStorageKey = 'money-manager-theme';
 
   ngOnInit() {
+    //Az adott route megkeresése és a sidebar elemeinek kiemelése
+    this.currentRoute = this.router.url.split(/[?#]/, 1)[0];
+    this.router.events.pipe(
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe((event) => {
+      this.currentRoute = event.urlAfterRedirects.split(/[?#]/, 1)[0];
+      this.cdr.detectChanges();
+    });
+
     this.isDarkMode = localStorage.getItem(this.themeStorageKey) === 'dark';
     this.applyTheme();
 
@@ -31,11 +49,17 @@ export class Navbar implements OnInit {
       if (res) {
         this.loggedUser = this.auth.loggedUser().name;
         this.username = this.auth.loggedUser().name;
+        this.cdr.detectChanges();
       } else {
         this.loggedUser = '';
         this.username = '';
       }
     });
+  }
+
+  //Aktuális oldal megjelenítése a navbarban
+  isActiveRoute(route: string): boolean {
+    return this.currentRoute === route;
   }
 
   toggleTheme() {

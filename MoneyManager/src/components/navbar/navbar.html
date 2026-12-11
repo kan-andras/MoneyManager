@@ -46,51 +46,123 @@
     </div>
     <div class="offcanvas-body">
       <ul class="nav nav-pills flex-column mb-auto">
-        <li class="nav-item">
-          <a href="#" class="nav-link" aria-current="page">
-            Profile
-          </a>
-        </li>
-        <li>
-          <a href="#" class="nav-link">
-            Dashboard
-          </a>
-        </li>
-        <li>
-          <a href="#" class="nav-link">
-            Pénztárca
-          </a>
-        </li>
-        <li>
-          <a href="#" class="nav-link">
-            Tranzakciók
-          </a>
-        </li>
-        <li>
-          <a href="#" class="nav-link">
-            Rendszeres tranzakciók
-          </a>
-        </li>
-        <li>
-          <a href="#" class="nav-link">
-            Kategóriák
-          </a>
-        </li>
-        <li>
-          <a href="#" class="nav-link">
-            Átvezetések
-          </a>
-        </li>
-        <li>
-          <a href="#" class="nav-link">
-            Naptár
-          </a>
-        </li>
-        <li>
-          <a href="#" class="nav-link">
-            Statisztikák
-          </a>
-        </li>
+        @if (isActiveRoute('/profile')) {
+          <li class="nav-item">
+            <a href="#" class="nav-link active" aria-current="page">
+              Profile
+            </a>
+          </li>
+        } @else {
+          <li class="nav-item">
+            <a href="#" class="nav-link" aria-current="page">
+              Profile
+            </a>
+          </li>
+        }
+        @if (isActiveRoute('/dashboard')) {
+          <li>
+            <a href="/dashboard" class="nav-link active">
+              Dashboard
+            </a>
+          </li>
+        } @else {
+          <li>
+            <a href="/dashboard" class="nav-link">
+              Dashboard
+            </a>
+          </li>
+        }
+        @if (isActiveRoute('/wallet')) {
+          <li>
+            <a href="#" class="nav-link active">
+              Pénztárca
+            </a>
+          </li>
+        } @else {
+          <li>
+            <a href="#" class="nav-link">
+              Pénztárca
+            </a>
+          </li>
+        }
+        @if (isActiveRoute('/transactions')) {
+          <li>
+            <a href="#" class="nav-link active">
+              Tranzakciók
+            </a>
+          </li>
+        } @else {
+          <li>
+            <a href="#" class="nav-link">
+              Tranzakciók
+            </a>
+          </li>
+        }
+        @if (isActiveRoute('/recurring-transactions')) {
+          <li>
+            <a href="#" class="nav-link active">
+              Rendszeres tranzakciók
+            </a>
+          </li>
+        } @else {
+          <li>
+            <a href="#" class="nav-link">
+              Rendszeres tranzakciók
+            </a>
+          </li>
+        }
+        @if (isActiveRoute('/categories')) {
+          <li>
+            <a href="#" class="nav-link active">
+              Kategóriák
+            </a>
+          </li>
+        } @else {
+          <li>
+            <a href="#" class="nav-link">
+              Kategóriák
+            </a>
+          </li>
+        }
+        @if (isActiveRoute('/transfers')) {
+          <li>
+            <a href="#" class="nav-link active">
+              Átvezetések
+            </a>
+          </li>
+        } @else {
+          <li>
+            <a href="#" class="nav-link">
+              Átvezetések
+            </a>
+          </li>
+        }
+        @if (isActiveRoute('/calendar')) {
+          <li>
+            <a href="#" class="nav-link active">
+              Naptár
+            </a>
+          </li>
+        } @else {
+          <li>
+            <a href="#" class="nav-link">
+              Naptár
+            </a>
+          </li>
+        }
+        @if (isActiveRoute('/statistics')) {
+          <li>
+            <a href="#" class="nav-link active">
+              Statisztikák
+            </a>
+          </li>
+        } @else {
+          <li>
+            <a href="#" class="nav-link">
+              Statisztikák
+            </a>
+          </li>
+        }
       </ul>
     </div>
   </div>
