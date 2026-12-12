@@ -1,6 +1,11 @@
 .nav-link{
     color: var(--bs-emphasis-color);
 }
+.nav-link.active{
+    background-color: var(--bs-warning-bg-subtle);
+    color: var(--bs-danger);
+    font-weight: 600;
+}
 
 .nav-link:hover{
     color: var(--bs-danger);
