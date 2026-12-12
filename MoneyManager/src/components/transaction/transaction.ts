@@ -1,0 +1,66 @@
+import { ChangeDetectorRef, Component } from '@angular/core';
+import { ApiService } from '../../app/services/api.service';
+import { MessageService } from '../../app/services/message';
+import { Router } from '@angular/router';
+import { TransactionItem } from '../../app/interfaces/transaction';
+import { TransactionlistComponent } from '../transactionlist.component/transactionlist.component';
+import { AuthService } from '../../app/services/auth.service';
+
+@Component({
+  imports: [TransactionlistComponent],
+  selector: 'app-transaction',
+  styleUrl: './transaction.scss',
+  templateUrl: './transaction.html',
+})
+export class Transaction {
+  transaction: TransactionItem[] = [];
+
+  constructor(
+    private apiService: ApiService,
+    private messageService: MessageService,
+    private router: Router,
+    private authService: AuthService,
+    private cdr: ChangeDetectorRef,
+  ) {}
+
+  ngOnInit(): void {
+    const userId = this.authService.loggedUser()?.id;
+    if (!userId) {
+      this.messageService.show('danger', 'ERROR', 'Nem található a bejelentkezett felhasználó.');
+      return;
+    }
+
+    this.apiService.selectAll(`transactions/user/${userId}`).subscribe({
+      next: (res) => {
+        this.transaction = res;
+        this.cdr.markForCheck();
+      },
+      error: (err) => {
+        this.messageService.show('danger', 'ERROR', err.error.error);
+      },
+    });
+  }
+
+  addTransaction(): void {
+    void this.router.navigate(['/transactions/new']);
+  }
+
+  editTransaction(transaction: TransactionItem): void {
+    void this.router.navigate(['/transactions/edit', transaction.ID]);
+  }
+
+  deleteTransaction(transaction: TransactionItem): void {
+    if (!confirm(`Biztosan törlöd ezt a tranzakciót? - #${transaction.ID} (${transaction.amount})`)) return;
+
+    this.apiService.delete('transactions', transaction.ID.toString()).subscribe({
+      next: () => {
+        this.messageService.show('success', 'OK', 'Transaction deleted successfully');
+        this.transaction = this.transaction.filter(item => item.ID !== transaction.ID);
+        this.cdr.markForCheck();
+      },
+      error: (err) => {
+        this.messageService.show('danger', 'ERROR', err.error.error);
+      },
+    });
+  }
+}

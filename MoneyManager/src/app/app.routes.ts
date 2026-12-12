@@ -5,6 +5,10 @@ import { ProfileComponent } from '../components/profile.component/profile.compon
 import { LogoutComponent } from '../components/logout.component/logout.component';
 import { NotfoundComponent } from '../components/notfound.component/notfound.component';
 import { RegistrationloginComponent } from '../components/registrationlogin.component/registrationlogin.component';
+import { Categ } from '../components/categ/categ';
+import { CategoryformComponent } from '../components/categoryform.component/categoryform.component';
+import { Transaction } from '../components/transaction/transaction';
+import { TransactionformComponent } from '../components/transactionform.component/transactionform.component';
 
 
 //Redirecteli a usert, ha megpróbál megnyitni egy olyan oldalt, amihez nem rendelkezik jogosultsággal.
@@ -19,5 +23,19 @@ export const routes: Routes = [
     {path: 'profile', component: ProfileComponent},
     {path: 'logout', component: LogoutComponent},
     {path: '', redirectTo: '/registrationlogin', pathMatch: 'full'},
+    {path: 'categ',
+        children: [
+            { 'path': '', component: Categ},
+            { 'path': 'new', component: CategoryformComponent},
+            { 'path': 'edit/:id', component: CategoryformComponent}
+        ]
+    },
+    {path: 'transactions',
+        children: [
+            { 'path': '', component: Transaction},
+            { 'path': 'new', component: TransactionformComponent},
+            { 'path': 'edit/:id', component: TransactionformComponent}
+        ]
+    },
     {path: '**', component: NotfoundComponent}
 ];

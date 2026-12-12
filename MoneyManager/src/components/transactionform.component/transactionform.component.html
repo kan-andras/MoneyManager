@@ -1,0 +1,47 @@
+<div class="py-5">
+    <h3 *ngIf="!isEditMode">Add new Transaction</h3>
+    <h3 *ngIf="isEditMode">Edit Transaction</h3>
+    <hr>
+
+    <div class="form-floating mb-3">
+        <select class="form-select" id="type" [(ngModel)]="newTransaction.type">
+          <option value="expense">Kiadás</option>
+          <option value="income">Bevétel</option>
+        </select>
+        <label for="type">Típus</label>
+    </div>
+
+    <div class="mb-3">
+        <label for="amount" class="form-label">Összeg</label>
+        <input type="number" class="form-control" id="amount" placeholder="Összeg" [(ngModel)]="newTransaction.amount">
+    </div>
+
+    <div class="mb-3">
+        <label for="transaction_date" class="form-label">Dátum</label>
+        <input type="date" class="form-control" id="transaction_date" [(ngModel)]="newTransaction.transaction_date">
+    </div>
+
+    <div class="form-floating mb-3">
+        <select class="form-select" id="wallet_id" [(ngModel)]="newTransaction.wallet_id" name="wallet_id">
+          <option [ngValue]="0" disabled>Válassz pénztárcát</option>
+          <option *ngFor="let wallet of wallets" [ngValue]="wallet.ID">
+            {{ wallet.wallet_name }}
+          </option>
+        </select>
+        <label for="wallet_id">Pénztárca</label>
+    </div>
+
+    <div class="form-floating mb-3">
+        <select class="form-select" [(ngModel)]="newTransaction.category_id" name="category_id">
+          <option [ngValue]="null" disabled>Válassz kategóriát</option>
+          <option *ngFor="let category of categories" [ngValue]="category.ID">
+            {{ category.name }}
+          </option>
+        </select>
+      <label for="category_id">Kategória</label>
+    </div>
+
+    <button type="button" class="btn btn-secondary me-2" routerLink="/transactions">Vissza a tranzakciókhoz</button>
+    <button *ngIf="!isEditMode" type="button" (click)="addTransaction()" class="btn btn-primary">Tranzakció hozzáadása</button>
+    <button *ngIf="isEditMode" type="button" (click)="updateTransaction()" class="btn btn-warning">Tranzakció frissítése</button>
+</div>

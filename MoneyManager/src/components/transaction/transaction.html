@@ -1,0 +1,5 @@
+<div class="py-5">
+    <h3>Transactions</h3>
+
+    <app-transactionlist [transaction]="transaction" (transactionAdded)="addTransaction()" (transactionEdited)="editTransaction($event)" (transactionDeleted)="deleteTransaction($event)"></app-transactionlist>
+</div>

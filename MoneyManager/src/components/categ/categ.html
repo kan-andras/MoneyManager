@@ -1,0 +1,5 @@
+<div class="py-5">
+    <h3>Categories</h3>
+
+    <app-category [categorys]="categorys" (categoryAdded)="addCategory()" (categoryEdited)="editCategory($event)" (categoryDeleted)="deleteCategory($event)"></app-category>
+</div>
