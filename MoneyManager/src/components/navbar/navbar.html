@@ -20,8 +20,8 @@
           </li>
           @if (isLoggedIn) {
             <li class="nav-item dropdown">
-              <button class="btn btn-secondary btn-sm dropdown-toggle d-inline-flex align-items-center gap-1" type="button" id="dropdownMenuButtonLight" data-bs-toggle="dropdown" aria-expanded="false">
-                <span id="bejeluser">{{ username }}</span>
+              <button class="btn btn-secondary bg-success btn-sm dropdown-toggle d-inline-flex align-items-center gap-1" type="button" id="dropdownMenuButtonLight" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-person-circle"></i><span id="bejeluser">{{ username }}</span>
               </button>
               <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButtonLight">
                 <li><a class="dropdown-item active" routerLink="/logout">Kijelentkezés</a></li>
@@ -124,15 +124,15 @@
             </a>
           </li>
         }
-        @if (isActiveRoute('/transfers')) {
+        @if (isActiveRoute('/transfer')) {
           <li>
-            <a href="#" class="nav-link active">
+            <a routerLink="/transfer" class="nav-link active">
               Átvezetések
             </a>
           </li>
         } @else {
           <li>
-            <a href="#" class="nav-link">
+            <a routerLink="/transfer" class="nav-link">
               Átvezetések
             </a>
           </li>
