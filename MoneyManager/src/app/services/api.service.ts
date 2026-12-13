@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
+import { Wallet } from '../interfaces/wallets';
 
 @Injectable({
   providedIn: 'root',
@@ -79,6 +80,13 @@ export class ApiService {
           wallet_name: string;
         }[];
       }>(`${this.server}/statistics/dashboard`, this.tokenHeader());
+    }
+
+    getUserWallets(userId: number) {
+      return this.http.get<Wallet[]>(
+        `${this.server}/wallets/user/${userId}`,
+        this.tokenHeader()
+      );
     }
 
 }
