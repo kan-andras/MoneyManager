@@ -61,27 +61,27 @@
         }
         @if (isActiveRoute('/dashboard')) {
           <li>
-            <a href="/dashboard" class="nav-link active">
+            <a routerLink="/dashboard" class="nav-link active">
               Dashboard
             </a>
           </li>
         } @else {
           <li>
-            <a href="/dashboard" class="nav-link">
+            <a routerLink="/dashboard" class="nav-link">
               Dashboard
             </a>
           </li>
         }
-        @if (isActiveRoute('/wallet')) {
+        @if (isActiveRoute('/wallets')) {
           <li>
-            <a href="#" class="nav-link active">
-              Pénztárca
+            <a routerLink="/wallets" class="nav-link active">
+              Pénztárcák
             </a>
           </li>
         } @else {
           <li>
-            <a href="#" class="nav-link">
-              Pénztárca
+            <a routerLink="/wallets" class="nav-link">
+              Pénztárcák
             </a>
           </li>
         }

@@ -1,0 +1,71 @@
+<h4 class="text-left mt-5 fade-up">Pénztárcák</h4>
+<hr>
+
+<div class="container text-center mt-1 fade-up bg-light p-5 rounded shadow">
+    <div class="card-body p-4">
+        <h3 class="card-title">Üdvözlünk, {{ userName || 'Felhasználó' }}!</h3>
+        <p class="card-text lead">Itt kezelheted a pénztárcáidat.</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="d-flex justify-content-end mt-4">
+        <button class="btn btn-success" type="button" (click)="addWallet()">Új pénztárca hozzáadása</button>
+    </div>
+
+    @if (isWalletFormVisible) {
+        <form class="card card-body mt-3" (ngSubmit)="saveWallet()">
+            <h2 class="h5">{{ editingWalletId === null ? 'Új pénztárca' : 'Pénztárca szerkesztése' }}</h2>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label" for="wallet-name">Pénztárca neve</label>
+                    <input class="form-control" id="wallet-name" name="wallet_name" [(ngModel)]="walletForm.wallet_name" required maxlength="100">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="wallet-currency">Pénznem</label>
+                    <input class="form-control" id="wallet-currency" name="currency" [(ngModel)]="walletForm.currency" required maxlength="100">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="wallet-balance">Egyenleg</label>
+                    <input class="form-control" id="wallet-balance" name="opening_balance" type="number" [(ngModel)]="walletForm.opening_balance" min="0" step="0.01" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="wallet-description">Leírás</label>
+                    <input class="form-control" id="wallet-description" name="description" [(ngModel)]="walletForm.description">
+                </div>
+            </div>
+            <div class="d-flex justify-content-end gap-2 mt-3">
+                <button class="btn btn-outline-secondary" type="button" (click)="cancelWalletEdit()">Mégse</button>
+                <button class="btn btn-primary" type="submit">Mentés</button>
+            </div>
+        </form>
+    }
+
+    @if (wallets.length > 0) {
+        <div class="table-responsive mt-3 fade-up">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th scope="col">Név</th>
+                        <th scope="col">Egyenleg</th>
+                        <th scope="col">Műveletek</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (wallet of wallets; track wallet.ID) {
+                        <tr>
+                            <td>{{ wallet.wallet_name }}</td>
+                            <td>{{ wallet.opening_balance }} {{ wallet.currency }}</td>
+                            <td>
+                                <button class="btn btn-primary btn-sm me-2" type="button" (click)="editWallet(wallet)">Szerkesztés</button>
+                                <button class="btn btn-danger btn-sm" type="button" (click)="deleteWallet(wallet)">Törlés</button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    } @else {
+        <p class="text-body-secondary mt-3">Még nincs pénztárcád.</p>
+    }
+</div>

@@ -10,6 +10,7 @@ import { Categ } from '../components/categ/categ';
 import { CategoryformComponent } from '../components/categoryform.component/categoryform.component';
 import { Transaction } from '../components/transaction/transaction';
 import { TransactionformComponent } from '../components/transactionform.component/transactionform.component';
+import { WalletsComponent } from '../components/wallets.component/wallets.component';
 
 
 //Redirecteli a usert, ha megpróbál megnyitni egy olyan oldalt, amihez nem rendelkezik jogosultsággal.
@@ -22,6 +23,7 @@ const redirectLoggedInUser: CanActivateFn = () => {
 export const routes: Routes = [
     {path: 'registrationlogin', component: RegistrationloginComponent, canActivate: [redirectLoggedInUser]},
     {path: 'profile', component: ProfileComponent},
+    {path: 'wallets', component: WalletsComponent},
     {path: 'dashboard', component: DashboardComponent},
     {path: 'logout', component: LogoutComponent},
     {path: '', redirectTo: '/registrationlogin', pathMatch: 'full'},
