@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import { Wallet } from '../interfaces/wallets';
+import { Transfer } from '../interfaces/transfer';
 
 @Injectable({
   providedIn: 'root',
@@ -30,8 +31,8 @@ export class ApiService {
       return this.http.post<unknown>(`${this.server}/auth/register`, data);
     }
     
-    selectAll(table: string) {
-      return this.http.get<any[]>(`${this.server}/${table}`, this.tokenHeader());
+    selectAll<T = any>(table: string) {
+      return this.http.get<T[]>(`${this.server}/${table}`, this.tokenHeader());
     }
 
     selectOne(table: string, id: string) {
@@ -87,6 +88,10 @@ export class ApiService {
         `${this.server}/wallets/user/${userId}`,
         this.tokenHeader()
       );
+    }
+
+    getAllTransfers(userId: number){
+      return this.http.get<Transfer[]>(`${this.server}/transfers/user/${userId}`, this.tokenHeader());
     }
 
 }

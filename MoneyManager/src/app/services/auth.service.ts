@@ -50,6 +50,12 @@ export class AuthService {
         localStorage.setItem(this.tokenName, token);
     }
 
+    getUserId(): number | null {
+        const user = this.loggedUser();
+        const userId = Number(user?.id ?? user?.ID);
+        return Number.isSafeInteger(userId) && userId > 0 ? userId : null;
+    }
+
     loggedUser(){
     const token = sessionStorage.getItem(this.tokenName) || localStorage.getItem(this.tokenName);
      if (token) {
