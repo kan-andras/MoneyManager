@@ -139,13 +139,13 @@
         }
         @if (isActiveRoute('/calendar')) {
           <li>
-            <a href="#" class="nav-link active">
+            <a class="nav-link" routerLink="/calendar" routerLinkActive="active" class="nav-link active">
               Naptár
             </a>
           </li>
         } @else {
           <li>
-            <a href="#" class="nav-link">
+            <a class="nav-link" routerLink="/calendar" routerLinkActive="active" class="nav-link">
               Naptár
             </a>
           </li>

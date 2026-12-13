@@ -11,6 +11,7 @@ import { CategoryformComponent } from '../components/categoryform.component/cate
 import { Transaction } from '../components/transaction/transaction';
 import { TransactionformComponent } from '../components/transactionform.component/transactionform.component';
 import { WalletsComponent } from '../components/wallets.component/wallets.component';
+import { Calendar } from '../components/calendar/calendar';
 
 
 //Redirecteli a usert, ha megpróbál megnyitni egy olyan oldalt, amihez nem rendelkezik jogosultsággal.
@@ -41,5 +42,6 @@ export const routes: Routes = [
             { 'path': 'edit/:id', component: TransactionformComponent}
         ]
     },
+    {path: 'calendar', component: Calendar},
     {path: '**', component: NotfoundComponent}
 ];

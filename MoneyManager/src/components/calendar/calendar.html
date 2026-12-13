@@ -1,0 +1,40 @@
+<div class="calendar-layout">
+  <div id="calendar">
+    <full-calendar [options]="calendarOptions"></full-calendar>
+  </div>
+
+  <div class="side">
+    @if (selectedTransaction; as t) {
+    <section class="panel">
+        <div class="panel-head">
+          <h4>Esemény részletei</h4>
+        <button type="button" class="close" aria-label="Bezárás" (click)="selectedTransaction = null">&times;</button>
+        </div>
+
+        <div class="detail-title" [class.income]="t.type === 'income'" [class.expense]="t.type === 'expense'">
+          <div>
+            <strong>{{ t.note }}</strong>
+            <small>{{ t.type === 'income' ? 'Bevétel' : 'Kiadás' }}</small>
+          </div>
+          <strong>{{ t.type === 'income' ? '+' : '-' }}{{ formatAmount(t.amount) }} Ft</strong>
+        </div>
+
+        <dl class="detail-list">
+          <dt>Dátum</dt><dd>{{ t.transaction_date | date:'yyyy.MM.dd.' }}</dd>
+          <dt>Pénztárca</dt><dd>{{ walletName(t.wallet_id) }}</dd>
+          <dt>Kategória</dt><dd>{{ categoryName(t.category_id) }}</dd>
+          <dt>Megjegyzés</dt><dd>{{ t.note || '-' }}</dd>
+        </dl>
+
+        <div class="actions">
+          <button type="button" class="btn btn-outline-primary" (click)="editSelectedTransaction()">Módosítás</button>
+          <button type="button" class="btn btn-outline-danger" (click)="deleteSelectedTransaction()">Törlés</button>
+        </div>
+    </section>
+    }
+
+    <button type="button" class="btn btn-primary w-100" (click)="newTransaction()">
+      + Új tranzakció ({{ selectedDate }})
+    </button>
+  </div>
+</div>

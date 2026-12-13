@@ -22,6 +22,7 @@ interface WalletItem {
 })
 export class TransactionformComponent implements OnInit {
   isEditMode = false;
+  returnToCalendar = false;
   categories: CategoryItem[] = [];
   wallets: WalletItem[] = [];
 
@@ -47,6 +48,12 @@ export class TransactionformComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.returnToCalendar = this.route.snapshot.queryParamMap.get('fromCalendar') === 'true';
+    const date = this.route.snapshot.queryParamMap.get('date');
+    if (!this.isEditMode && date && moment(date, 'YYYY-MM-DD', true).isValid()) {
+      this.newTransaction.transaction_date = date;
+    }
+
     this.apiService.selectAll('categories').subscribe({
       next: (categories) => {
         this.categories = categories;
@@ -117,7 +124,7 @@ export class TransactionformComponent implements OnInit {
     }).subscribe({
       next: () => {
         this.messageService.show('success', 'OK', 'Tranzakció hozzáadva.');
-        void this.router.navigate(['/transactions']);
+        this.navigateAfterSave();
       },
       error: (err) =>
         this.messageService.show('danger', 'ERROR', err.error?.error ?? 'A tranzakció mentése nem sikerült.'),
@@ -151,10 +158,14 @@ export class TransactionformComponent implements OnInit {
       .subscribe({
         next: () => {
           this.messageService.show('success', 'OK', 'Tranzakció frissítve.');
-          void this.router.navigate(['/transactions']);
+          this.navigateAfterSave();
         },
         error: (err) =>
           this.messageService.show('danger', 'ERROR', err.error?.error ?? 'A tranzakció frissítése nem sikerült.'),
       });
+  }
+
+  private navigateAfterSave(): void {
+    void this.router.navigate([this.returnToCalendar ? '/calendar' : '/transactions']);
   }
 }
