@@ -11,6 +11,7 @@ import { CategoryformComponent } from '../components/categoryform.component/cate
 import { Transaction } from '../components/transaction/transaction';
 import { TransactionformComponent } from '../components/transactionform.component/transactionform.component';
 import { WalletsComponent } from '../components/wallets.component/wallets.component';
+import { TransferComponent } from '../components/transfer.component/transfer.component';
 
 
 //Redirecteli a usert, ha megpróbál megnyitni egy olyan oldalt, amihez nem rendelkezik jogosultsággal.
@@ -25,6 +26,7 @@ export const routes: Routes = [
     {path: 'profile', component: ProfileComponent},
     {path: 'wallets', component: WalletsComponent},
     {path: 'dashboard', component: DashboardComponent},
+    {path: 'transfer', component: TransferComponent},
     {path: 'logout', component: LogoutComponent},
     {path: '', redirectTo: '/registrationlogin', pathMatch: 'full'},
     {path: 'categ',
