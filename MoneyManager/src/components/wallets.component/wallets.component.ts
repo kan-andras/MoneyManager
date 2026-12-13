@@ -156,6 +156,7 @@ export class WalletsComponent implements OnInit {
         this.wallets = this.wallets.filter((item) => item.ID !== wallet.ID);
         this.cdr.markForCheck();
         this.messageService.show('success', 'Sikeres törlés', 'A pénztárca törlése sikerült.');
+        this.cdr.markForCheck();
       },
       error: (error) => {
         this.messageService.show(
