@@ -5,4 +5,5 @@ export interface TransactionItem {
     category_id: number;
     amount: number;
     transaction_date: string;
+    note?: string | null;
 }

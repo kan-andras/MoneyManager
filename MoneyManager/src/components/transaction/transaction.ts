@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { TransactionItem } from '../../app/interfaces/transaction';
 import { TransactionlistComponent } from '../transactionlist.component/transactionlist.component';
 import { AuthService } from '../../app/services/auth.service';
+import { CategoryItem } from '../../app/interfaces/category';
 
 @Component({
   imports: [TransactionlistComponent],
@@ -14,6 +15,8 @@ import { AuthService } from '../../app/services/auth.service';
 })
 export class Transaction {
   transaction: TransactionItem[] = [];
+  categories: CategoryItem[] = [];
+  wallets: any[] = []; //wallet item kell még
 
   constructor(
     private apiService: ApiService,
@@ -29,6 +32,22 @@ export class Transaction {
       this.messageService.show('danger', 'ERROR', 'Nem található a bejelentkezett felhasználó.');
       return;
     }
+
+    this.apiService.selectAll('categories').subscribe({
+      next: (res) => {
+        this.categories = res;
+        this.cdr.markForCheck();
+      },
+      error: (err) => this.messageService.show('danger', 'ERROR', err.error?.error),
+    });
+
+    this.apiService.selectOne('wallets/user', userId.toString()).subscribe({
+      next: (res) => {
+        this.wallets = Array.isArray(res) ? res : [res];
+        this.cdr.markForCheck();
+      },
+      error: (err) => this.messageService.show('danger', 'ERROR', err.error?.error),
+    });
 
     this.apiService.selectAll(`transactions/user/${userId}`).subscribe({
       next: (res) => {

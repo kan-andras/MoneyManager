@@ -41,6 +41,11 @@
       <label for="category_id">Kategória</label>
     </div>
 
+    <div class="mb-3">
+      <label for="note" class="form-label">Megjegyzés</label>
+      <input type="text" class="form-control" id="note" placeholder="Megjegyzés" [(ngModel)]="newTransaction.note">
+    </div>
+
     <button type="button" class="btn btn-secondary me-2" routerLink="/transactions">Vissza a tranzakciókhoz</button>
     <button *ngIf="!isEditMode" type="button" (click)="addTransaction()" class="btn btn-primary">Tranzakció hozzáadása</button>
     <button *ngIf="isEditMode" type="button" (click)="updateTransaction()" class="btn btn-warning">Tranzakció frissítése</button>

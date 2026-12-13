@@ -3,19 +3,19 @@
 <table class="table table-striped table-hover">
     <thead>
         <tr>
-            <th>ID</th>
-            <th>Típus</th>
-            <th>Pénztárca</th>
-            <th>Kategória</th>
-            <th class="text-end">Összeg</th>
             <th>Dátum</th>
+            <th>Típus</th>
+            <th>Kategória</th>
+            <th>Pénztárca</th>
+            <th>Megjegyzés</th>
+            <th class="text-end">Összeg</th>
             <th class="text-end">Művelet</th>
         </tr>
     </thead>
     <tbody>
-        @for (item of transaction; track item.ID) {
+        @for (item of getPagedTransactions(); track item.ID) {
             <tr>
-                <td>{{ item.ID }}</td>
+                <td>{{ item.transaction_date | date:'yyyy-MM-dd' }}</td>
                 <td>
                     <span class="badge"
                           [class.bg-success]="item.type === 'income'"
@@ -23,14 +23,14 @@
                         {{ item.type === 'income' ? 'Bevétel' : 'Kiadás' }}
                     </span>
                 </td>
-                <td>{{ item.wallet_id }}</td>
-                <td>{{ item.category_id }}</td>
+                <td>{{ getCategoryName(item.category_id) }}</td>
+                <td>{{ getWalletName(item.wallet_id) }}</td>
+                <td>{{ item.note ?? '' }}</td>
                 <td class="text-end"
                     [class.text-success]="item.type === 'income'"
                     [class.text-danger]="item.type === 'expense'">
-                    {{ item.type === 'income' ? '+' : '-' }}{{ item.amount }}
+                    {{ item.type === 'income' ? '+' : '-' }}{{ formatAmount(item.amount) }}
                 </td>
-                <td>{{ item.transaction_date }}</td>
                 <td class="text-end">
                     <button type="button" class="btn btn-sm btn-outline-primary" (click)="editTransaction(item)">Edit</button>
                     <button type="button" class="btn btn-sm btn-outline-danger ms-1" (click)="deleteTransaction(item)">Delete</button>
@@ -44,3 +44,23 @@
         </tr>
     </tfoot>
 </table>
+
+<div class="d-flex justify-content-between align-items-center">
+    <span>Találatok: {{ getRangeStart() }}–{{ getRangeEnd() }} / {{ transaction.length }}</span>
+
+    <nav>
+        <ul class="pagination mb-0">
+            <li class="page-item" [class.disabled]="getCurrentPage() === 1">
+                <button type="button" class="page-link" (click)="setPage(getCurrentPage() - 1)">&lsaquo;</button>
+            </li>
+            @for (p of getPages(); track p) {
+                <li class="page-item" [class.active]="p === getCurrentPage()">
+                    <button type="button" class="page-link" (click)="setPage(p)">{{ p }}</button>
+                </li>
+            }
+            <li class="page-item" [class.disabled]="getCurrentPage() === getTotalPages()">
+                <button type="button" class="page-link" (click)="setPage(getCurrentPage() + 1)">&rsaquo;</button>
+            </li>
+        </ul>
+    </nav>
+</div>

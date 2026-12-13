@@ -12,7 +12,7 @@ import moment from 'moment';
 interface WalletItem {
   ID: number;
   wallet_name: string;
-}
+} //ideiglenes megoldás amíg a wallet nincsen kész
 
 @Component({
   imports: [RouterModule, FormsModule, CommonModule],
@@ -32,6 +32,7 @@ export class TransactionformComponent implements OnInit {
     category_id: 0,
     amount: 0,
     transaction_date: moment().format('YYYY-MM-DD'),
+    note: '',
   };
 
   constructor(
@@ -111,6 +112,7 @@ export class TransactionformComponent implements OnInit {
       wallet_id: this.newTransaction.wallet_id,
       category_id: this.newTransaction.category_id,
       amount: this.newTransaction.amount,
+      note: this.newTransaction.note,
       date: date.format('YYYY-MM-DD'),
     }).subscribe({
       next: () => {
@@ -143,6 +145,7 @@ export class TransactionformComponent implements OnInit {
         category_id: this.newTransaction.category_id,
         type: this.newTransaction.type,
         amount: this.newTransaction.amount,
+        note: this.newTransaction.note,
         date: date.format('YYYY-MM-DD'),
       })
       .subscribe({
