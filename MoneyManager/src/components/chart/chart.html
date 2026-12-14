@@ -1,0 +1,155 @@
+<div class="container py-4">
+    <h3>Statisztikák</h3>
+    <hr>
+
+    <section class="card card-body mb-4">
+        <div class="row g-3 align-items-end">
+            <div class="col-6 col-lg-2">
+                <label class="form-label" for="from">Dátumtól</label>
+                <input
+                    type="date"
+                    id="from"
+                    class="form-control"
+                    [ngModel]="dateFrom()"
+                    (ngModelChange)="dateFrom.set($event)">
+            </div>
+            <div class="col-6 col-lg-2">
+                <label class="form-label" for="to">Dátumig</label>
+                <input
+                    type="date"
+                    id="to"
+                    class="form-control"
+                    [ngModel]="dateTo()"
+                    (ngModelChange)="dateTo.set($event)">
+            </div>
+            <div class="col-6 col-lg-3">
+                <label class="form-label" for="wallet">Pénztárca</label>
+                <select
+                    id="wallet"
+                    class="form-select"
+                    [ngModel]="walletId()"
+                    (ngModelChange)="walletId.set(+$event)">
+                    <option [ngValue]="0">Összes pénztárca</option>
+                    @for (wallet of wallets(); track wallet.ID) {
+                        <option [ngValue]="wallet.ID">{{ wallet.wallet_name }}</option>
+                    }
+                </select>
+            </div>
+            <div class="col-6 col-lg-3">
+                <label class="form-label" for="category">Kategória</label>
+                <select
+                    id="category"
+                    class="form-select"
+                    [ngModel]="categoryId()"
+                    (ngModelChange)="categoryId.set(+$event)">
+                    <option [ngValue]="0">Összes kategória</option>
+                    @for (category of categories(); track category.ID) {
+                        <option [ngValue]="category.ID">{{ category.name }}</option>
+                    }
+                </select>
+            </div>
+            <div class="col-12 col-lg-2">
+                <button
+                    type="button"
+                    class="btn btn-outline-secondary w-100"
+                    (click)="resetFilters()">
+                    Szűrők törlése
+                </button>
+            </div>
+        </div>
+    </section>
+
+    @let summary = stats();
+    <section class="row g-3 mb-4">
+        <div class="col-6 col-lg-2">
+            <div class="stat income">
+                <small>Összes bevétel</small>
+                <strong>{{ fmt(summary.totalIncome) }}</strong>
+            </div>
+        </div>
+        <div class="col-6 col-lg-2">
+            <div class="stat expense">
+                <small>Összes kiadás</small>
+                <strong>{{ fmt(summary.totalExpense) }}</strong>
+            </div>
+        </div>
+        <div class="col-6 col-lg-2">
+            <div
+                class="stat"
+                [class.income]="summary.result >= 0"
+                [class.expense]="summary.result < 0">
+                <small>Pénzügyi eredmény</small>
+                <strong>{{ fmt(summary.result) }}</strong>
+            </div>
+        </div>
+        <div class="col-6 col-lg-2">
+            <div class="stat">
+                <small>Legnagyobb kiadás</small>
+                <strong>{{ summary.largest ? fmt(+summary.largest.amount) : '-' }}</strong>
+                @if (summary.largest) {
+                    <small>{{ summary.largest.note || categoryName(summary.largest.category_id) }}</small>
+                }
+            </div>
+        </div>
+        <div class="col-6 col-lg-2">
+            <div class="stat">
+                <small>Napi átlagos kiadás</small>
+                <strong>{{ fmt(summary.dailyAvg) }}</strong>
+            </div>
+        </div>
+        <div class="col-6 col-lg-2">
+            <div class="stat">
+                <small>Havi átlagos kiadás</small>
+                <strong>{{ fmt(summary.monthlyAvg) }}</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="row g-4">
+        <div class="col-12 col-lg-6">
+            <div class="card card-body">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="m-0">Havi bevételek és kiadások</h5>
+                    <select
+                        class="form-select form-select-sm w-auto"
+                        [ngModel]="year()"
+                        (ngModelChange)="year.set(+$event)">
+                        @for (availableYear of years(); track availableYear) {
+                            <option [ngValue]="availableYear">{{ availableYear }}</option>
+                        }
+                    </select>
+                </div>
+                <div class="chart-box">
+                    <canvas #barCanvas></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+            <div class="card card-body">
+                <h5>Kiadások kategóriánként</h5>
+                <div class="chart-box">
+                    <canvas #expenseCanvas></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+            <div class="card card-body">
+                <h5>Egyenlegváltozás</h5>
+                <div class="chart-box">
+                    <canvas #lineCanvas></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+            <div class="card card-body">
+                <h5>Bevételek kategóriánként</h5>
+                <div class="chart-box">
+                    <canvas #incomeCanvas></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

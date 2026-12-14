@@ -1,0 +1,20 @@
+.chart-box {
+  position: relative;
+  height: 320px;
+}
+
+.stat {
+  height: 100%;
+  padding: .75rem 1rem;
+  border-radius: 10px;
+  background: #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+
+  small { color: #6b7280; }
+  strong { font-size: 1.05rem; }
+
+  &.income { background: #d4f5d4; strong { color: #15803d; } }
+  &.expense { background: #fddede; strong { color: #b91c1c; } }
+}

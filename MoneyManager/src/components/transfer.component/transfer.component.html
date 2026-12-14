@@ -7,7 +7,7 @@
             <div class="floating-label">
                 <h3 id="transfer-add-title" class="panel-title">Új átvezetés</h3>
             </div>
-            <form (ngSubmit)="onSubmit()" novalidate>
+            <form [formGroup]="transferForm" (ngSubmit)="onSubmit()" novalidate>
                 <div class="form-floating mb-3">
                     <input type="text" id="description" formControlName="description" class="form-control" placeholder="Leírás" required>
                     <label for="description">Leírás</label>

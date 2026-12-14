@@ -13,6 +13,7 @@ import { TransactionformComponent } from '../components/transactionform.componen
 import { WalletsComponent } from '../components/wallets.component/wallets.component';
 import { Calendar } from '../components/calendar/calendar';
 import { TransferComponent } from '../components/transfer.component/transfer.component';
+import { Charts } from '../components/chart/chart';
 
 
 //Redirecteli a usert, ha megpróbál megnyitni egy olyan oldalt, amihez nem rendelkezik jogosultsággal.
@@ -27,6 +28,7 @@ export const routes: Routes = [
     {path: 'profile', component: ProfileComponent},
     {path: 'wallets', component: WalletsComponent},
     {path: 'dashboard', component: DashboardComponent},
+    {path: 'statistics', component: Charts},
     {path: 'transfer', component: TransferComponent},
     {path: 'logout', component: LogoutComponent},
     {path: '', redirectTo: '/registrationlogin', pathMatch: 'full'},
