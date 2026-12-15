@@ -98,15 +98,15 @@
             </a>
           </li>
         }
-        @if (isActiveRoute('/recurring-transactions')) {
+        @if (isActiveRoute('/recurring')) {
           <li>
-            <a href="#" class="nav-link active">
+            <a class="nav-link" routerLink="/recurring" routerLinkActive="active" class="nav-link active">
               Rendszeres tranzakciók
             </a>
           </li>
         } @else {
           <li>
-            <a href="#" class="nav-link">
+            <a class="nav-link" routerLink="/recurring" routerLinkActive="active" class="nav-link">
               Rendszeres tranzakciók
             </a>
           </li>

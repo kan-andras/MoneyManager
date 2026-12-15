@@ -1,0 +1,11 @@
+.badge {
+  font-weight: 600;
+  padding: .4em .7em;
+  border-radius: 999px;
+
+  &.type-income { background: #d4f5d4; color: #15803d; }
+  &.type-expense { background: #fddede; color: #b91c1c; }
+  &.status { cursor: pointer; }
+  &.status-active { background: #16a34a; color: #fff; }
+  &.status-paused { background: #e2e8f0; color: #475569; }
+}

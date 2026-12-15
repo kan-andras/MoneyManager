@@ -14,6 +14,8 @@ import { WalletsComponent } from '../components/wallets.component/wallets.compon
 import { Calendar } from '../components/calendar/calendar';
 import { TransferComponent } from '../components/transfer.component/transfer.component';
 import { Charts } from '../components/chart/chart';
+import { Recurring } from '../components/recurring/recurring';
+import { RecurringForm } from '../components/recurringform.component/recurringform.component';
 
 
 //Redirecteli a usert, ha megpróbál megnyitni egy olyan oldalt, amihez nem rendelkezik jogosultsággal.
@@ -44,6 +46,13 @@ export const routes: Routes = [
             { 'path': '', component: Transaction},
             { 'path': 'new', component: TransactionformComponent},
             { 'path': 'edit/:id', component: TransactionformComponent}
+        ]
+    },
+    {path: 'recurring',
+        children: [
+            { 'path': '', component: Recurring},
+            { 'path': 'new', component: RecurringForm},
+            { 'path': 'edit/:id', component: RecurringForm}
         ]
     },
     {path: 'calendar', component: Calendar},

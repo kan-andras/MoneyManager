@@ -1,0 +1,52 @@
+<div class="py-5">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="m-0">Rendszeres tranzakciók</h3>
+    <button type="button" class="btn btn-primary" (click)="add()">+ Új rendszeres tranzakció</button>
+  </div>
+
+  <table class="table table-hover align-middle">
+    <thead>
+      <tr>
+        <th>Név</th>
+        <th>Típus</th>
+        <th>Összeg</th>
+        <th>Gyakoriság</th>
+        <th>Következő</th>
+        <th>Állapot</th>
+        <th class="text-end">Műveletek</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of items(); track item.ID) {
+        <tr>
+          <td>{{ label(item) }}</td>
+          <td>
+            <span class="badge" [class.type-income]="item.type === 'income'" [class.type-expense]="item.type === 'expense'">
+              {{ item.type === 'income' ? 'Bevétel' : 'Kiadás' }}
+            </span>
+          </td>
+          <td>{{ formatAmount(item.amount) }}</td>
+          <td>{{ frequencyLabel(item.frequency) }}</td>
+          <td>{{ formatDate(item.next_date) }}</td>
+          <td>
+            <button type="button" class="badge status border-0"
+                    [class.status-active]="isActive(item)" [class.status-paused]="!isActive(item)"
+                    [title]="isActive(item) ? 'Kattints a szüneteltetéshez' : 'Kattints az aktiváláshoz'"
+                    (click)="toggleActive(item)">
+              {{ isActive(item) ? 'Aktív' : 'Szüneteltetve' }}
+            </button>
+          </td>
+          <td class="text-end">
+            <button type="button" class="btn btn-sm btn-outline-secondary" (click)="toggleActive(item)">
+              {{ isActive(item) ? 'Szünet' : 'Aktiválás' }}
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-primary ms-1" (click)="edit(item)">Szerkesztés</button>
+            <button type="button" class="btn btn-sm btn-outline-danger ms-1" (click)="remove(item)">Törlés</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="7" class="text-center text-muted py-4">Még nincs rendszeres tranzakció.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

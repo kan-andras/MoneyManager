@@ -1,0 +1,68 @@
+<div class="py-5">
+  <h3>{{ isEditMode ? 'Rendszeres tranzakció szerkesztése' : 'Új rendszeres tranzakció' }}</h3>
+  <hr>
+
+  <div class="form-floating mb-3">
+    <select class="form-select" id="type" [(ngModel)]="item.type" name="type">
+      <option value="expense">Kiadás</option>
+      <option value="income">Bevétel</option>
+    </select>
+    <label for="type">Típus</label>
+  </div>
+
+  <div class="form-floating mb-3">
+    <select class="form-select" id="wallet_id" [(ngModel)]="item.wallet_id" name="wallet_id">
+      <option [ngValue]="0" disabled>Válassz pénztárcát</option>
+      @for (w of wallets; track w.ID) {
+        <option [ngValue]="w.ID">{{ w.wallet_name }}</option>
+      }
+    </select>
+    <label for="wallet_id">Pénztárca</label>
+  </div>
+
+  <div class="form-floating mb-3">
+    <select class="form-select" id="category_id" [(ngModel)]="item.category_id" name="category_id">
+      <option [ngValue]="0" disabled>Válassz kategóriát</option>
+      @for (c of categories; track c.ID) {
+        <option [ngValue]="c.ID">{{ c.name }}</option>
+      }
+    </select>
+    <label for="category_id">Kategória</label>
+  </div>
+
+  <div class="mb-3">
+    <label for="amount" class="form-label">Összeg</label>
+    <input type="number" class="form-control" id="amount" placeholder="Összeg" [(ngModel)]="item.amount" name="amount">
+  </div>
+
+  <div class="mb-3">
+    <label for="note" class="form-label">Megjegyzés (ez jelenik meg névként)</label>
+    <input type="text" class="form-control" id="note" placeholder="Pl. Netflix" [(ngModel)]="item.note" name="note">
+  </div>
+
+  <div class="form-floating mb-3">
+    <select class="form-select" id="frequency" [(ngModel)]="item.frequency" name="frequency">
+      <option value="daily">Napi</option>
+      <option value="weekly">Heti</option>
+      <option value="monthly">Havi</option>
+      <option value="yearly">Éves</option>
+    </select>
+    <label for="frequency">Ismétlődés gyakorisága</label>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label for="start_date" class="form-label">Kezdő dátum</label>
+      <input type="date" class="form-control" id="start_date" [(ngModel)]="item.start_date" name="start_date">
+    </div>
+    <div class="col-md-6 mb-3">
+      <label for="end_date" class="form-label">Befejező dátum (nem kötelező)</label>
+      <input type="date" class="form-control" id="end_date" [(ngModel)]="item.end_date" name="end_date">
+    </div>
+  </div>
+
+  <button type="button" class="btn btn-secondary me-2" [routerLink]="['/recurring']">Vissza</button>
+  <button type="button" class="btn" [class.btn-primary]="!isEditMode" [class.btn-warning]="isEditMode" (click)="save()">
+    {{ isEditMode ? 'Mentés' : 'Létrehozás' }}
+  </button>
+</div>

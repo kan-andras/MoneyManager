@@ -59,7 +59,7 @@ export class Navbar implements OnInit {
 
   //Aktuális oldal megjelenítése a navbarban
   isActiveRoute(route: string): boolean {
-    return this.currentRoute === route;
+    return this.currentRoute === route || this.currentRoute.startsWith(route + '/');
   }
 
   toggleTheme() {
