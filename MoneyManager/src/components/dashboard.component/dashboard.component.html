@@ -1,45 +1,44 @@
-<!--Statisztikából kinyert adatok!!-->
-<div class="card-deck fade-up">
-    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
-        <div class="col">
-            <div class="card">
-                <div class="card-body">
-                    <h5 class="card-title">Összes egyenleg</h5>
-                    <p class="card-text"></p>
-                    <p class="card-text"><small class="text-muted"></small></p>
-                </div>
-            </div>
-        </div>
-        <div class="col">
-            <div class="card">
-                <div class="card-body">
-                    <h5 class="card-title">Card title</h5>
-                    <p class="card-text">This card has supporting text below as a natural lead-in to additional content.</p>
-                    <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
-                </div>
-            </div>
-        </div>
-        <div class="col">
-          <div class="card">
-              <div class="card-body">
-                  <h5 class="card-title">Card title</h5>
-                  <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.</p>
-                  <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
-              </div>
-          </div>
-        </div>
-        <div class="col">
-            <div class="card">
-                <div class="card-body">
-                    <h5 class="card-title">Card title</h5>
-                    <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This card has even longer content than the first to show that equal height action.</p>
-                    <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
-                </div>
-            </div>
+<section class="row g-3 mb-4 fade-up">
+    <div class="col-6 col-lg-2">
+        <div class="stat income">
+            <small>Összes bevétel</small>
+            <strong>{{ fmt(stats.totalIncome) }}</strong>
         </div>
     </div>
-</div>
-<!--Egészen eddig.-->
+    <div class="col-6 col-lg-2">
+        <div class="stat expense">
+            <small>Összes kiadás</small>
+            <strong>{{ fmt(stats.totalExpense) }}</strong>
+        </div>
+    </div>
+    <div class="col-6 col-lg-2">
+        <div class="stat" [class.income]="stats.result >= 0" [class.expense]="stats.result < 0">
+            <small>Pénzügyi eredmény</small>
+            <strong>{{ fmt(stats.result) }}</strong>
+        </div>
+    </div>
+    <div class="col-6 col-lg-2">
+        <div class="stat">
+            <small>Legnagyobb kiadás</small>
+            <strong>{{ stats.largest ? fmt(+stats.largest.amount) : '-' }}</strong>
+            @if (stats.largest) {
+                <small>{{ stats.largest.note || categoryName(stats.largest.category_id) }}</small>
+            }
+        </div>
+    </div>
+    <div class="col-6 col-lg-2">
+        <div class="stat">
+            <small>Napi átlagos kiadás</small>
+            <strong>{{ fmt(stats.dailyAvg) }}</strong>
+        </div>
+    </div>
+    <div class="col-6 col-lg-2">
+        <div class="stat">
+            <small>Havi átlagos kiadás</small>
+            <strong>{{ fmt(stats.monthlyAvg) }}</strong>
+        </div>
+    </div>
+</section>
 
 <div class="container background-light p-4 mt-4 rounded shadow fade-up">
     <div class="wallets-header">

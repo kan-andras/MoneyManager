@@ -32,6 +32,15 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   readonly walletAccents = ['#168de2', '#27a65a', '#8a50d3', '#f29a17'];
   readonly walletIcons = ['bi-wallet2', 'bi-credit-card-2-front', 'bi-piggy-bank', 'bi-cash'];
   private transactions: TransactionItem[] = [];
+    private categories: CategoryItem[] = [];
+  stats = {
+    totalIncome: 0,
+    totalExpense: 0,
+    result: 0,
+    largest: null as TransactionItem | null,
+    dailyAvg: 0,
+    monthlyAvg: 0,
+  };
 
 
   private incomeExpenseChart?: Chart<'bar', number[], string>;
@@ -74,6 +83,45 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     return `${formattedBalance} ${wallet.currency === 'HUF' ? 'Ft' : wallet.currency}`;
   }
 
+  fmt(amount: number): string {
+    return Math.round(amount).toLocaleString('hu-HU') + ' Ft';
+  }
+
+  categoryName(categoryId: number): string {
+    return this.categories.find((category) => Number(category.ID) === Number(categoryId))?.name ?? 'Ismeretlen';
+  }
+
+  private calculateStats(transactions: TransactionItem[]) {
+    const day = (transaction: TransactionItem) => moment(transaction.transaction_date).format('YYYY-MM-DD');
+    const incomeTransactions = transactions.filter((transaction) => transaction.type === 'income');
+    const expenseTransactions = transactions.filter((transaction) => transaction.type === 'expense');
+    const totalIncome = incomeTransactions.reduce((total, transaction) => total + Number(transaction.amount), 0);
+    const totalExpense = expenseTransactions.reduce((total, transaction) => total + Number(transaction.amount), 0);
+    const largest = expenseTransactions.reduce<TransactionItem | null>(
+      (max, transaction) => (!max || Number(transaction.amount) > Number(max.amount) ? transaction : max),
+      null
+    );
+
+    let numberOfDays = 0;
+    let numberOfMonths = 0;
+    if (transactions.length) {
+      const dates = transactions.map(day).sort();
+      const startDate = moment(dates[0]);
+      const endDate = moment(dates[dates.length - 1]);
+      numberOfDays = Math.max(endDate.diff(startDate, 'days') + 1, 1);
+      numberOfMonths = Math.max(endDate.clone().startOf('month').diff(startDate.clone().startOf('month'), 'months') + 1, 1);
+    }
+
+    return {
+      totalIncome,
+      totalExpense,
+      result: totalIncome - totalExpense,
+      largest,
+      dailyAvg: numberOfDays ? totalExpense / numberOfDays : 0,
+      monthlyAvg: numberOfMonths ? totalExpense / numberOfMonths : 0,
+    };
+  }
+
   formatDate(date: string): string {
     return moment(date).format('YYYY.MM.DD.');
   }
@@ -102,6 +150,8 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
 
         this.wallets = wallets;
         this.transactions = transactions;
+        this.categories = categories;
+        this.stats = this.calculateStats(transactions);
         this.recentTransactions = transactions
           .sort((a, b) => moment(b.transaction_date).diff(moment(a.transaction_date)) || b.ID - a.ID)
           .slice(0, 10)
