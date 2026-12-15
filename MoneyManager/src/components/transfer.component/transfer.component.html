@@ -7,42 +7,57 @@
             <div class="floating-label">
                 <h3 id="transfer-add-title" class="panel-title">Új átvezetés</h3>
             </div>
+
             <form [formGroup]="transferForm" (ngSubmit)="onSubmit()" novalidate>
                 <div class="form-floating mb-3">
-                    <input type="text" id="description" formControlName="description" class="form-control" placeholder="Leírás" required>
-                    <label for="description">Leírás</label>
-                    <div *ngIf="transferForm.get('description')?.invalid && transferForm.get('description')?.touched" class="invalid-feedback">
-                        A leírás mező kitöltése kötelező.
-                    </div>
-                </div>
-                <div class="form-floating mb-3">
-                    <input type="number" id="amount" formControlName="amount" class="form-control" placeholder="Összeg" required>
-                    <label for="amount">Összeg</label>
-                    <div *ngIf="transferForm.get('amount')?.invalid && transferForm.get('amount')?.touched" class="invalid-feedback">
-                        Az összeg mező kitöltése kötelező, és csak számokat tartalmazhat.
-                    </div>
-                </div>
-                <div class="form-floating mb-3">
                     <select id="fromWallet" formControlName="fromWallet" class="form-select" required>
-                        <option value="" disabled selected>Válassz ki egy pénztárcát</option>
-                        <option *ngFor="let wallet of wallets" [value]="wallet.ID">{{ wallet.wallet_name }}</option>
+                        <option [ngValue]="null" disabled>Válassz ki egy pénztárcát</option>
+                        <option *ngFor="let wallet of wallets" [ngValue]="wallet.ID">{{ wallet.wallet_name }}</option>
                     </select>
-                    <label for="fromWallet">Kiválasztott pénztárca</label>
-                    <div *ngIf="transferForm.get('fromWallet')?.invalid && transferForm.get('fromWallet')?.touched" class="invalid-feedback">
+                    <label for="fromWallet">Forrás pénztárca <span class="text-danger">*</span></label>
+                    <div *ngIf="transferForm.get('fromWallet')?.invalid && transferForm.get('fromWallet')?.touched" class="invalid-feedback d-block text-danger">
                         A pénztárca kiválasztása kötelező.
                     </div>
                 </div>
+
                 <div class="form-floating mb-3">
                     <select id="toWallet" formControlName="toWallet" class="form-select" required>
-                        <option value="" disabled selected>Válassz ki egy pénztárcát</option>
-                        <option *ngFor="let wallet of wallets" [value]="wallet.ID">{{ wallet.wallet_name }}</option>
+                        <option [ngValue]="null" disabled>Válassz ki egy pénztárcát</option>
+                        <option *ngFor="let wallet of wallets" [ngValue]="wallet.ID">{{ wallet.wallet_name }}</option>
                     </select>
-                    <label for="toWallet">Cél pénztárca</label>
-                    <div *ngIf="transferForm.get('toWallet')?.invalid && transferForm.get('toWallet')?.touched" class="invalid-feedback">
+                    <label for="toWallet">Cél pénztárca <span class="text-danger">*</span></label>
+                    <div *ngIf="transferForm.get('toWallet')?.invalid && transferForm.get('toWallet')?.touched" class="invalid-feedback d-block text-danger">
                         A cél pénztárca kiválasztása kötelező.
                     </div>
                 </div>
-                <button type="submit" class="btn btn-primary w-100">
+
+                <div class="form-floating mb-3">
+                    <input type="number" id="sentAmount" formControlName="sentAmount" class="form-control" placeholder="Küldött összeg" min="0.01" step="0.01">
+                    <label for="sentAmount">Küldött összeg <span class="text-danger">*</span></label>
+                    <div *ngIf="transferForm.get('sentAmount')?.invalid && transferForm.get('sentAmount')?.touched" class="invalid-feedback d-block text-danger">
+                        A küldött összeg nagyobb kell legyen nullánál.
+                    </div>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input type="number" id="receivedAmount" formControlName="receivedAmount" class="form-control" placeholder="Jóváírt összeg" min="0.01" step="0.01">
+                    <label for="receivedAmount">Jóváírt összeg <span class="text-danger">*</span></label>
+                    <div *ngIf="transferForm.get('receivedAmount')?.invalid && transferForm.get('receivedAmount')?.touched" class="invalid-feedback d-block text-danger">
+                        A jóváírt összeg nagyobb kell legyen nullánál.
+                    </div>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input type="date" id="transferDate" formControlName="date" class="form-control" placeholder="Dátum">
+                    <label for="transferDate">Dátum</label>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input type="text" id="comment" formControlName="comment" class="form-control" placeholder="Megjegyzés">
+                    <label for="comment">Megjegyzés</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100" [disabled]="isSubmitting">
                     <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
                     <span *ngIf="!isSubmitting">Átvezetés hozzáadása</span>
                 </button>
@@ -50,33 +65,40 @@
         </section>
     </div>
 
-
     <div class="col-12 col-xl-6">
         <section class="dashboard-panel h-100" aria-labelledby="recent-transfers-title">
             <div class="panel-header">
                 <h3 id="recent-transfers-title" class="panel-title">Korábbi átvezetések</h3>
             </div>
+
             @if (isLoadingTransfers) {
                 <p class="panel-message" role="status">Átvezetések betöltése...</p>
             } @else if (transfers.length > 0) {
-                <ul class="transfer-list">
-                    @for (transfer of transfers; track transfer.ID) {
-                        <li class="transfer-item">
-                            <div class="transfer-details">
-                                <span class="transfer-date">{{ formatDate(transfer.date) }}</span>
-                                <span class="transfer-description">{{ transfer.description }}</span>
-                            </div>
-                            <div class="transfer-amount" [ngClass]="{ 'positive': isPositive(transfer), 'negative': isNegative(transfer) }">
-                                {{ formatTransferAmount(transfer) }}
-                            </div>
-                        </li>
-                    }
-                </ul>
+                <table class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th scope="col">Dátum</th>
+                            <th scope="col">Forrás</th>
+                            <th scope="col">Cél</th>
+                            <th scope="col">Összeg</th>
+                            <th scope="col">Megjegyzés</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (transfer of transfers; track transfer.ID) {
+                            <tr>
+                                <td>{{ formatDate(transfer.transfer_date ?? transfer.date) }}</td>
+                                <td>{{ getSourceName(transfer) }}</td>
+                                <td>{{ getTargetName(transfer) }}</td>
+                                <td>{{ getSentAmount(transfer) }}</td>
+                                <td>{{ getSummary(transfer) }}</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
             } @else {
                 <p class="panel-message">Nincsenek átvezetések.</p>
             }
         </section>
     </div>
-
-
 </div>

@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { CommonModule, NgClass } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ApiService } from '../../app/services/api.service';
 import { AuthService } from '../../app/services/auth.service';
@@ -8,9 +8,8 @@ import { Transfer } from '../../app/interfaces/transfer';
 import { Wallet } from '../../app/interfaces/wallets';
 import moment from 'moment';
 
-
 @Component({
-  imports: [CommonModule, NgClass, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule],
   selector: 'app-transfer.component',
   styleUrl: './transfer.component.scss',
   templateUrl: './transfer.component.html',
@@ -20,6 +19,7 @@ export class TransferComponent implements OnInit {
   wallets: Wallet[] = [];
   isLoadingTransfers = false;
   isSubmitting = false;
+
   transferForm;
 
   constructor(
@@ -30,10 +30,12 @@ export class TransferComponent implements OnInit {
     private formBuilder: FormBuilder,
   ) {
     this.transferForm = this.formBuilder.group({
-      description: ['', Validators.required],
-      amount: [null, [Validators.required, Validators.min(0.01)]],
-      fromWallet: [null, Validators.required],
-      toWallet: [null, Validators.required],
+      fromWallet: [null as number | null, Validators.required],
+      toWallet: [null as number | null, Validators.required],
+      sentAmount: [null as number | null, [Validators.required, Validators.min(0.01)]],
+      receivedAmount: [null as number | null, [Validators.required, Validators.min(0.01)]],
+      date: [moment().format('YYYY-MM-DD'), Validators.required],
+      comment: [''],
     });
   }
 
@@ -48,6 +50,7 @@ export class TransferComponent implements OnInit {
       this.messageService.show('error', 'Hiba', 'Nem található a bejelentkezett felhasználó.');
       return;
     }
+
     this.isLoadingTransfers = true;
     this.apiService.getAllTransfers(userId).subscribe({
       next: (transfers) => {
@@ -58,13 +61,15 @@ export class TransferComponent implements OnInit {
       error: (error) => {
         this.isLoadingTransfers = false;
         this.messageService.show(
-          'error', 'Hiba az átvezetések betöltésekor', error.error.error || 'Az átvezetések lekérése nem sikerült.'
+          'error',
+          'Hiba az átvezetések betöltésekor',
+          error.error?.error || 'Az átvezetések lekérése nem sikerült.',
         );
         this.cdr.markForCheck();
-      }
+      },
     });
   }
-  
+
   private loadWallets(): void {
     const userId = this.authService.getUserId();
     if (userId === null) return;
@@ -75,36 +80,40 @@ export class TransferComponent implements OnInit {
         this.cdr.markForCheck();
       },
       error: (error) => {
-        this.messageService.show('error', 'Hiba a pénztárcák betöltésekor',error.error.error || 'A pénztárcák lekérése nem sikerült.'
+        this.messageService.show(
+          'error',
+          'Hiba a pénztárcák betöltésekor',
+          error.error?.error || 'A pénztárcák lekérése nem sikerült.',
         );
         this.cdr.markForCheck();
       },
     });
   }
 
-  formatDate(date: string): string {
-      return moment(date).format('YYYY.MM.DD.');
+  formatDate(date: string | undefined): string {
+    if (!date) return '—';
+    return moment(date).isValid() ? moment(date).format('YYYY.MM.DD.') : date;
   }
 
-  formatTransferAmount(transfer: Transfer): string {
-    const amount = Number(transfer.amount);
-    if (!Number.isFinite(amount)) {
-      return String(transfer.amount);
-    }
-
-    const formattedAmount = new Intl.NumberFormat('hu-HU', {
-      maximumFractionDigits: 2,
-    }).format(Math.abs(amount));
-    const sign = amount > 0 ? '+' : amount < 0 ? '-' : '';
-    return `${sign}${formattedAmount} Ft`;
+  getWalletName(walletId: number | string | null | undefined): string {
+    const wallet = this.wallets.find((item) => item.ID === Number(walletId));
+    return wallet?.wallet_name ?? 'Ismeretlen pénztárca';
   }
 
-  isPositive(transfer: Transfer): boolean {
-    return Number(transfer.amount) > 0;
+  getSourceName(transfer: Transfer): string {
+    return transfer.source_name ?? transfer.source_wallet_name ?? this.getWalletName(transfer.source_id ?? transfer.sources_id ?? transfer.from_wallet_id);
   }
 
-  isNegative(transfer: Transfer): boolean {
-    return Number(transfer.amount) < 0;
+  getTargetName(transfer: Transfer): string {
+    return transfer.target_name ?? transfer.target_wallet_name ?? this.getWalletName(transfer.target_id ?? transfer.to_wallet_id);
+  }
+
+  getSentAmount(transfer: Transfer): number | string {
+    return transfer.sent_amount ?? transfer.amount ?? '—';
+  }
+
+  getSummary(transfer: Transfer): string {
+    return transfer.note ?? transfer.summary ?? transfer.description ?? transfer.comment ?? '—';
   }
 
   onSubmit(): void {
@@ -125,28 +134,39 @@ export class TransferComponent implements OnInit {
       return;
     }
 
+    if (!moment(value.date, 'YYYY-MM-DD', true).isValid()) {
+      this.messageService.show('error', 'Hiba', 'Adj meg érvényes dátumot.');
+      return;
+    }
+
     this.isSubmitting = true;
     this.apiService.insert('transfers', {
       user_id: userId,
-      description: value.description,
-      amount: value.amount,
-      from_wallet_id: value.fromWallet,
-      to_wallet_id: value.toWallet,
+      source_id: value.fromWallet,
+      target_id: value.toWallet,
+      sent_amount: value.sentAmount,
+      received_amount: value.receivedAmount,
+      transfer_date: value.date,
+      date: value.date,
+      note: value.comment?.trim() || null,
     }).subscribe({
       next: () => {
         this.isSubmitting = false;
-        this.transferForm.reset();
+        this.transferForm.reset({
+          fromWallet: null,
+          toWallet: null,
+          sentAmount: null,
+          receivedAmount: null,
+          date: moment().format('YYYY-MM-DD'),
+          comment: '',
+        });
         this.loadTransfers();
         this.messageService.show('success', 'Siker', 'Az átvezetés sikeresen hozzáadva.');
         this.cdr.markForCheck();
       },
       error: (error) => {
         this.isSubmitting = false;
-        this.messageService.show(
-          'error',
-          'Hiba',
-          error.error?.error ?? 'Az átvezetés hozzáadása nem sikerült.'
-        );
+        this.messageService.show('error', 'Hiba', error.error?.error ?? 'Az átvezetés hozzáadása nem sikerült.');
         this.cdr.markForCheck();
       },
     });
