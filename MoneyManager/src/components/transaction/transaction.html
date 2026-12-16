@@ -1,5 +1,47 @@
 <div class="py-5">
     <h3>Transactions</h3>
-
-    <app-transactionlist [transaction]="transaction" [categories]="categories" [wallets]="wallets" (transactionAdded)="addTransaction()" (transactionEdited)="editTransaction($event)" (transactionDeleted)="deleteTransaction($event)"></app-transactionlist>
+    <section class="card card-body mb-4">
+        <div class="row g-3 align-items-end">
+            <div class="col-6 col-lg-2">
+                <label class="form-label" for="from">Dátumtól</label>
+                <input type="date" id="from" class="form-control"
+                    [ngModel]="dateFrom"
+                    (ngModelChange)="dateFrom = $event; applyFilters()">
+            </div>
+            <div class="col-6 col-lg-2">
+                <label class="form-label" for="to">Dátumig</label>
+                <input type="date" id="to" class="form-control"
+                    [ngModel]="dateTo"
+                    (ngModelChange)="dateTo = $event; applyFilters()">
+            </div>
+            <div class="col-6 col-lg-3">
+                <label class="form-label" for="wallet">Pénztárca</label>
+                <select id="wallet" class="form-select"
+                    [ngModel]="walletId"
+                    (ngModelChange)="walletId = +$event; applyFilters()">
+                    <option [ngValue]="0">Összes pénztárca</option>
+                    @for (wallet of wallets; track wallet.ID) {
+                        <option [ngValue]="wallet.ID">{{ wallet.wallet_name }}</option>
+                    }
+                </select>
+            </div>
+            <div class="col-6 col-lg-3">
+                <label class="form-label" for="category">Kategória</label>
+                <select id="category" class="form-select"
+                    [ngModel]="categoryId"
+                    (ngModelChange)="categoryId = +$event; applyFilters()">
+                    <option [ngValue]="0">Összes kategória</option>
+                    @for (category of categories; track category.ID) {
+                        <option [ngValue]="category.ID">{{ category.name }}</option>
+                    }
+                </select>
+            </div>
+            <div class="col-12 col-lg-2">
+                <button type="button" class="btn btn-outline-secondary w-100" (click)="resetFilters()">
+                    Szűrők törlése
+                </button>
+            </div>
+        </div>
+    </section>
+    <app-transactionlist [transaction]="filteredTransaction" [categories]="categories" [wallets]="wallets" (transactionAdded)="addTransaction()" (transactionEdited)="editTransaction($event)" (transactionDeleted)="deleteTransaction($event)"></app-transactionlist>
 </div>
