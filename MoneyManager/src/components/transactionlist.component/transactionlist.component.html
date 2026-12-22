@@ -32,8 +32,8 @@
                     {{ item.type === 'income' ? '+' : '-' }}{{ formatAmount(item.amount) }}
                 </td>
                 <td class="text-end">
-                    <button type="button" class="btn btn-sm btn-outline-primary" (click)="editTransaction(item)">Edit</button>
-                    <button type="button" class="btn btn-sm btn-outline-danger ms-1" (click)="deleteTransaction(item)">Delete</button>
+                    <button type="button" class="btn btn-sm btn-outline-primary" (click)="editTransaction(item)">Szerkesztés</button>
+                    <button type="button" class="btn btn-sm btn-outline-danger ms-1" (click)="deleteTransaction(item)">Törlés</button>
                 </td>
             </tr>
         }
