@@ -1,4 +1,4 @@
-<button (click)="addCategory()" class="btn btn-primary mb-3">Add category</button>
+<button (click)="addCategory()" class="btn btn-primary mb-3">Új kategória</button>
 
 <table class="table table-striped table-hover">
     <thead>
@@ -19,8 +19,8 @@
             </td>
             <td><i class="bi" [ngClass]="category.icon || 'bi-tag'"></i></td>
             <td class="text-end">
-                <button type="button" class="btn btn-sm btn-outline-primary" (click)="editCategory(category)">Edit</button>
-                <button type="button" class="btn btn-sm btn-outline-danger ms-1" (click)="deleteCategory(category)">Delete</button>
+                <button type="button" class="btn btn-sm btn-outline-primary" (click)="editCategory(category)">Szerkesztés</button>
+                <button type="button" class="btn btn-sm btn-outline-danger ms-1" (click)="deleteCategory(category)">Törlés</button>
             </td>
         </tr>
     </tbody>
